@@ -96,7 +96,7 @@ export default function OnboardingWelcomeScreen() {
           title="Continue"
           disabled={!canContinue}
           onPress={() => {
-            router.push('/final');
+            router.push('/finalWithCannon');
           }}
           style={ 
             !canContinue

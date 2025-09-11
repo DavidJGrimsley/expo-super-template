@@ -1,14 +1,16 @@
+import React, { useState, useEffect, useRef } from 'react';
 import { Image } from 'expo-image';
 import { Platform, View, Text } from 'react-native';
-import { useState, useEffect, useRef } from 'react';
 
 import { HelloWave } from '@/src/components/animation/HelloWave';
 import MultiLayerParallaxScrollView from '@/src/components/parallax/MultiLayerParallaxScrollView';
 import { ThemedView } from '@/src/components/TextTheme/ThemedView';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 import Colors from '~/constants/style/colors';
 import { useColorScheme } from '~/hooks/useColorScheme';
 import ParallaxScrollView from '@/src/components/parallax/ParallaxScrollView';
 import { Button } from '~/components/Button';
+import { Frame, requestFullscreen } from '@/src/components/Frame';
 
 export default function HomeScreen() {
   const [allowScroll, setAllowScroll] = useState(true); // Start with scroll enabled
@@ -107,96 +109,99 @@ export default function HomeScreen() {
         <HelloWave />
       </ThemedView>
       <ThemedView className="flex-col items-center gap-3 py-5 px-4 rounded-2xl">
-        <div
-          onMouseEnter={handleIframeMouseEnter}
-          onMouseLeave={handleIframeMouseLeave}
-          onClick={handleIframeClick}
-          style={{ position: 'relative', width: '100%', cursor: allowScroll ? 'pointer' : 'default' }}
-          className="rounded-2xl overflow-hidden shadow-lg mb-4"
-        >
-          <iframe
-            title="Echoes of Light Game"
-            src="/godot_web/index.html"
+        <ThemedView style={{ position: 'relative', width: '100%' }} className="rounded-2xl overflow-hidden shadow-lg mb-4">
+          <Frame
+            title="Test Web Content"
+            src="https://www.apple.com"
+            height={600}
             style={{
-              width: '100%',
-              height: 600,
               borderRadius: 16,
-              border: 'none',
-              overflow: 'hidden',
-              pointerEvents: allowScroll ? 'none' : 'auto',
               transition: 'opacity 0.2s ease',
-              opacity: allowScroll ? 0.8 : 1,
             }}
-            allowFullScreen
-            id="godot-iframe"
+            className="rounded-2xl overflow-hidden shadow-lg mb-4"
+            onMouseEnter={handleIframeMouseEnter}
+            onMouseLeave={handleIframeMouseLeave}
+            onClick={handleIframeClick}
+            allowFullScreen={true}
+            id="webview-iframe"
+            pointerEvents={allowScroll ? 'none' : 'auto'}
+            opacity={allowScroll ? 0.8 : 1}
           />
-          {allowScroll && (
-            <div style={{
+          {allowScroll && Platform.OS === 'web' && (
+            <ThemedView style={{
               position: 'absolute',
               top: 12,
               left: 12,
-              background: Colors[colorScheme].background,
-              color: 'white',
-              padding: '6px 10px',
-              borderRadius: '8px',
-              fontSize: '11px',
-              pointerEvents: 'none',
+              backgroundColor: Colors[colorScheme].background,
+              padding: 6,
+              borderRadius: 8,
               zIndex: 10,
-              boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.3,
+              shadowRadius: 8,
             }}>
-              🖱️ Click game to play • Hover for 1s • Press ESC to scroll
-            </div>
+              <ThemedText style={{
+                color: 'white',
+                fontSize: 11,
+              }}>
+                🖱️ Click game to play • Hover for 1s • Press ESC to scroll
+              </ThemedText>
+            </ThemedView>
           )}
-          {!allowScroll && (
-            <div style={{
+          {!allowScroll && Platform.OS === 'web' && (
+            <ThemedView style={{
               position: 'absolute',
               top: 12,
               right: 12,
-              background: Colors[colorScheme].accent,
-              color: Colors[colorScheme].text,
-              padding: '6px 10px',
-              borderRadius: '8px',
-              fontSize: '11px',
-              pointerEvents: 'none',
+              backgroundColor: Colors[colorScheme].accent,
+              padding: 6,
+              borderRadius: 8,
               zIndex: 10,
-              boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.3,
+              shadowRadius: 8,
             }}>
-              🎮 Game active • Press ESC to scroll page
-            </div>
+              <ThemedText style={{
+                color: Colors[colorScheme].text,
+                fontSize: 11,
+              }}>
+                🎮 Game active • Press ESC to scroll page
+              </ThemedText>
+            </ThemedView>
           )}
-        </div>
-        <button
-          onClick={() => {
-            const iframe = document.getElementById('godot-iframe');
-            if (iframe && iframe.requestFullscreen) {
-              iframe.requestFullscreen();
-            }
-          }}
-          className="mx-auto block px-6 py-3 text-base rounded-xl shadow-md transition-all hover:shadow-lg"
-          style={{ 
-            margin: '12px auto', 
-            display: 'block', 
-            padding: '10px 20px', 
-            fontSize: '16px', 
-            borderRadius: '12px', 
-            background: Colors[colorScheme].primary, 
-            color: Colors[colorScheme].background, 
-            border: 'none', 
-            cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
-          }}
-        >
-          🖥️ Fullscreen Game
-        </button>
+        </ThemedView>
+        {Platform.OS === 'web' && (
+          <ThemedView style={{
+            alignItems: 'center',
+            marginTop: 12,
+          }}>
+            <Button
+              title="🖥️ Fullscreen Test"
+              onPress={() => requestFullscreen('webview-iframe')}
+              style={{
+                backgroundColor: Colors[colorScheme].primary,
+                paddingVertical: 10,
+                paddingHorizontal: 20,
+                borderRadius: 12,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.2,
+                shadowRadius: 12,
+              }}
+            />
+          </ThemedView>
+        )}
       </ThemedView>
       {/* Contained Parallax Box */}
-      <ThemedView className="mx-4 my-6 h-96 rounded-2xl overflow-hidden border border-gray-300 shadow-lg">
+      <ThemedView className="mx-4 my-6 h-[48rem] rounded-2xl overflow-hidden border border-gray-300 shadow-lg">
         <ParallaxScrollView 
           className="flex-1"
           headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
           titleElement={<Button title="Contained Parallax Demo" />}
           headerImage={require('../../../../assets/images/HUD_GridBackground.png')}
-          headerHeight={150}
+          headerHeight={350}
         >
           <View className="p-6 bg-white">
             <View className="mb-6">

@@ -1,237 +1,125 @@
-// import { Link, Stack, router } from 'expo-router';
-// import { View, Text, StyleSheet, Image } from 'react-native';
-// import { StatusBar } from 'expo-status-bar';
-// import { useRef, useState, useCallback } from 'react';
+import { Stack, router } from 'expo-router';
+import { View, Text, Dimensions } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useRef, useCallback } from 'react';
 
-// import { Confetti } from 'react-native-fast-confetti';
+import { Confetti, type ConfettiMethods } from 'react-native-fast-confetti';
 
-// import { Button } from '~/components/Button';
-// import { useOnboardingStore } from '~/utils/onboardingStore';
+import { Button } from '~/components/Button';
+import { useOnboardingStore } from '~/store/onboardingStore';
+import { useAuthStore } from '~/store/authStore';
 
-// export default function OnboardingFinalScreen() {
-//   const { completeOnboarding, hasCompletedOnboarding } = useOnboardingStore();
-//   const [confettiVisible, setConfettiVisible] = useState(false);
-//   const [cannonPositions, setCannonPositions] = useState<{ x: number; y: number }[]>([]);
-//   const [runId, setRunId] = useState(0); // force remount per run
-//   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-//   const exploreBtnRef = useRef<View>(null); // ref to the Start Exploring button
+export default function OnboardingFinalScreen() {
+  const { completeOnboarding } = useOnboardingStore();
+  const { isLoggedIn } = useAuthStore();
+  const confettiRef = useRef<ConfettiMethods>(null);
+  const exploreBtnRef = useRef<View>(null);
 
-//   // Tune these to your liking
-//   const BLAST_MS = 1000;
-//   const FALL_MS = 4000;
-//   const TOTAL_MS = BLAST_MS + FALL_MS;
+  const handleCompleteOnboarding = useCallback(() => {
+    completeOnboarding();
+    router.replace('/(drawer)' as any);
+  }, [completeOnboarding]);
 
-//   const clearFallback = () => {
-//     if (timeoutRef.current) {
-//       clearTimeout(timeoutRef.current);
-//       timeoutRef.current = null;
-//     }
-//   };
+  const handleSignInCompleteOnboarding = useCallback(() => {
+    completeOnboarding();
+    router.replace('/sign-in' as any);
+  }, [completeOnboarding]);
 
-//   const handleCompleteOnboarding = useCallback(() => {
-//     clearFallback();
-//     setConfettiVisible(false);
-//     completeOnboarding();
-//     router.replace('/(drawer)' as any);
-//   }, [completeOnboarding, hasCompletedOnboarding]);
-
-
-//   const readyCannon = useCallback(() => {
-//     clearFallback();
-
-//     const measureAndFire = () => {
-//       const node = exploreBtnRef.current as any;
-//       if (node?.measure) {
-//         node.measure((x: number, y: number, width: number, height: number, pageX: number, pageY: number) => {
-//           // center of the button in screen coords
-//           const pos = { x: pageX + width / 2, y: pageY + height / 2 };
-//           setCannonPositions([pos]);
-//           setRunId((id) => id + 1);     // force remount/start
-//           setConfettiVisible(true);
-
-//           // fallback in case onAnimationEnd doesn't fire
-//           timeoutRef.current = setTimeout(() => {
-//             handleCompleteOnboarding();
-//           }, TOTAL_MS - 2000);
-//         });
-//       } else {
-//         // fallback position if measure unavailable
-//         setCannonPositions([{ x: 0, y: 0 }]);
-//         setRunId((id) => id + 1);
-//         setConfettiVisible(true);
-//         timeoutRef.current = setTimeout(() => {
-//           handleCompleteOnboarding();
-//         }, TOTAL_MS - 2000);
-//       }
-//     };
-
-//     // ensure layout is ready before measuring
-//     requestAnimationFrame(measureAndFire);
-//   }, [TOTAL_MS, handleCompleteOnboarding]);
+  const readyCannon = useCallback(() => {
+    if (exploreBtnRef.current) {
+      exploreBtnRef.current.measure((_x, _y, width, height, px, py) => {
+        confettiRef.current?.restart({
+          cannonsPositions: [{ x: px + width / 2, y: py + height / 2 }],
+        });
+        // Complete onboarding after confetti animation
+        setTimeout(() => {
+          handleCompleteOnboarding();
+        }, 4400); // 400ms blast + 4000ms fall
+      });
+    }
+  }, [handleCompleteOnboarding]);
 
 
-//   return (
-//     <View style={styles.container}>
-//       <Stack.Screen options={{ title: '' }} />
-//       <StatusBar style="auto" />
+  return (
+    <View className="flex-1 bg-gray-50 p-5">
+      <Stack.Screen options={{ title: '' }} />
+      <StatusBar style="auto" />
       
-//       <View style={styles.content}>
-//         <Image 
-//           source={require('@/assets/icon.png')} 
-//           style={styles.logo}
-//           resizeMode="contain"
-//         />
+      <View className="flex-1 items-center justify-center py-10">
+        <Text className="text-3xl font-bold text-gray-800 text-center mb-3">
+          You&apos;re All Set!
+        </Text>
         
-//         <Text style={styles.title}>You&apos;re All Set!</Text>
+        <Text className="text-lg text-gray-600 text-center mb-8 leading-6">
+          Welcome to the Poké Pages community, trainer!
+        </Text>
         
-//         <Text style={styles.subtitle}>
-//           Welcome to the TemplateApp community!
-//         </Text>
-        
-//         <View style={styles.featuresContainer}>
-//           <View style={styles.featureItem}>
-//             <Text style={styles.featureEmoji}>🎯</Text>
-//             <Text style={styles.featureText}>
-//               <Text style={styles.featureTitle}>Sample Feature</Text>
-//               {'\n'}Access sample functionality and resources
-//             </Text>
-//           </View>
+        <View className="w-full mb-8">
+          <View className="flex-row items-start mb-5 px-5">
+            <Text className="text-2xl mr-4 w-8 text-center mt-0.5">🎯</Text>
+            <View className="flex-1">
+              <Text className="font-semibold text-base text-gray-800 mb-1">Raid Builds</Text>
+              <Text className="text-sm text-gray-600 leading-5">
+                Access counter strategies for legendary raids
+              </Text>
+            </View>
+          </View>
           
-//           <View style={styles.featureItem}>
-//             <Text style={styles.featureEmoji}>📊</Text>
-//             <Text style={styles.featureText}>
-//               <Text style={styles.featureTitle}>Event Counters</Text>
-//               {'\n'}Track community progress on special events
-//             </Text>
-//           </View>
+          <View className="flex-row items-start mb-5 px-5">
+            <Text className="text-2xl mr-4 w-8 text-center mt-0.5">📊</Text>
+            <View className="flex-1">
+              <Text className="font-semibold text-base text-gray-800 mb-1">Event Counters</Text>
+              <Text className="text-sm text-gray-600 leading-5">
+                Track community progress on special events
+              </Text>
+            </View>
+          </View>
           
-//           <View style={styles.featureItem}>
-//             <Text style={styles.featureEmoji}>📚</Text>
-//             <Text style={styles.featureText}>
-//               <Text style={styles.featureTitle}>Resources</Text>
-//               {'\n'}Find guides, tips, and useful information
-//             </Text>
-//           </View>
-//         </View>
+          <View className="flex-row items-start mb-5 px-5">
+            <Text className="text-2xl mr-4 w-8 text-center mt-0.5">📚</Text>
+            <View className="flex-1">
+              <Text className="font-semibold text-base text-gray-800 mb-1">Resources</Text>
+              <Text className="text-sm text-gray-600 leading-5">
+                Find guides, tips, and battle strategies
+              </Text>
+            </View>
+          </View>
+        </View>
         
-//         <View style={styles.authInfo}>
-//           <Text style={styles.authTitle}>💡 Tip</Text>
-//           <Text style={styles.authDescription}>
-//             Some features like social interactions will require creating an account, 
-//             but you can explore most of the app without signing up!
-//           </Text>
-//           <Link href="/sign-in" asChild push>
-//             <Button title="Sign In" />
-//           </Link>
-//         </View>
-//       </View>
-//       <Confetti
-//         key={runId}                  // remount per run
-//         autoplay={confettiVisible}
-//         isInfinite={false}
-//         cannonsPositions={cannonPositions}
-//         blastDuration={BLAST_MS}
-//         fallDuration={FALL_MS}
-//         onAnimationEnd={handleCompleteOnboarding}
-//       />
-//       <View style={styles.footer}>
-//         <Button
-//           ref={exploreBtnRef}
-//           title="Start Exploring"
-//           onPress={readyCannon}
-//           style={styles.completeButton}
-//         />
-//       </View>
-//     </View>
-//   );
-// }
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: '#f8f9fa',
-//     padding: 20,
-//   },
-//   content: {
-//     flex: 1,
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//     paddingVertical: 40,
-//   },
-//   logo: {
-//     width: 100,
-//     height: 100,
-//     marginBottom: 24,
-//     shadowColor: '#000',
-//     shadowOffset: {
-//       width: 0,
-//       height: 4,
-//     },
-//     shadowOpacity: 0.3,
-//     shadowRadius: 4.65,
-//     elevation: 8,
-//   },
-//   title: {
-//     fontSize: 32,
-//     fontWeight: 'bold',
-//     color: '#333',
-//     textAlign: 'center',
-//     marginBottom: 12,
-//   },
-//   subtitle: {
-//     fontSize: 18,
-//     color: '#666',
-//     textAlign: 'center',
-//     marginBottom: 32,
-//   },
-//   featuresContainer: {
-//     width: '100%',
-//     marginBottom: 32,
-//   },
-//   featureItem: {
-//     flexDirection: 'row',
-//     alignItems: 'flex-start',
-//     marginBottom: 20,
-//     paddingHorizontal: 20,
-//   },
-//   featureEmoji: {
-//     fontSize: 24,
-//     marginRight: 16,
-//     width: 32,
-//     textAlign: 'center',
-//     marginTop: 2,
-//   },
-//   featureText: {
-//     flex: 1,
-//     fontSize: 14,
-//     color: '#555',
-//   },
-//   featureTitle: {
-//     fontWeight: '600',
-//     fontSize: 16,
-//     color: '#333',
-//   },
-//   authInfo: {
-//     backgroundColor: '#E3F2FD',
-//     borderRadius: 12,
-//     padding: 16,
-//     width: '100%',
-//     marginBottom: 20,
-//   },
-//   authTitle: {
-//     fontSize: 16,
-//     fontWeight: '600',
-//     color: '#1976D2',
-//     marginBottom: 8,
-//   },
-//   authDescription: {
-//     fontSize: 14,
-//     color: '#1976D2',
-//   },
-//   footer: {
-//     paddingVertical: 20,
-//   },
-//   completeButton: {
-//     backgroundColor: '#4CAF50',
-//   },
-// });
+        {!isLoggedIn && (
+          <View className="bg-blue-50 rounded-xl p-4 w-full mb-5">
+            <Text className="text-base font-semibold text-blue-800 mb-2">💡 Tip</Text>
+            <Text className="text-sm text-blue-800 leading-5 mb-2">
+              Some features like social interactions will require creating an account, 
+              but you can explore most of the app without signing up!
+            </Text>
+            <Button 
+              title="Sign In" 
+              onPress={handleSignInCompleteOnboarding}
+            />
+          </View>
+        )}
+      </View>
+      
+      <Confetti
+        autoplay={false}
+        ref={confettiRef}
+        blastDuration={400}
+        fallDuration={4000}
+        containerStyle={{
+          width: Dimensions.get('window').width,
+          height: Dimensions.get('window').height,
+        }}
+      />
+      
+      <View className="py-5">
+        <Button
+          ref={exploreBtnRef}
+          title="Start Exploring"
+          onPress={readyCannon}
+          className="bg-green-500 w-full rounded-xl"
+        />
+      </View>
+    </View>
+  );
+}

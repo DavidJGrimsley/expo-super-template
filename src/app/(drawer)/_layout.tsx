@@ -108,7 +108,7 @@ const DrawerLayout = () => {
         }}
       />
       <Drawer.Screen
-        name="Parallax"
+        name="parallax"
         options={{
           headerTitle: () => <HeaderTitle title="Parallax" />,
           drawerLabel: 'Parallax',

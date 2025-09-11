@@ -1,4 +1,4 @@
-import type { PropsWithChildren, ReactNode } from 'react';
+import React, { type PropsWithChildren, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Animated, {
   interpolate,
@@ -243,7 +243,7 @@ export default function MultiLayerParallaxScrollView({
             >
               {subTitles && (
              
-              <View className="space-y-6 items-center">
+              <View className="space-y-9 items-center mb-9">
                 {subTitles.map((subTitle, index) => (
                   <ThemedText 
                     key={index}

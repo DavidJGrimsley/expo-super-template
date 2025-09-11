@@ -53,7 +53,18 @@ interface PlayerResponse {
   itemName?: string;
 }
 
-const DEFAULT_SERVER_URL = 'http://localhost:3000';
+// Automatically choose server URL based on environment
+const getDefaultServerUrl = () => {
+  if (__DEV__) {
+    // Development: use localhost
+    return 'http://localhost:3000';
+  } else {
+    // Production: use deployed server
+    return 'https://priceless-goldwasser.108-175-12-95.plesk.page';
+  }
+};
+
+const DEFAULT_SERVER_URL = getDefaultServerUrl();
 
 export const EventCounterAPI: React.FC<EventCounterProps> = ({
   eventTitle,

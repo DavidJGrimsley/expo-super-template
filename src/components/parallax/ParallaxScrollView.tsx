@@ -30,11 +30,11 @@ export default function ParallaxScrollView({
 
   const headerTranslateY = scrollY.interpolate({
     inputRange: [0, headerHeight],
-    outputRange: [0, -headerHeight],
+    outputRange: [0, headerHeight * 1.5],
     extrapolate: 'clamp',
   });
 
-  const imageOpacity = scrollY.interpolate({
+  const titleOpacity = scrollY.interpolate({
     inputRange: [0, headerHeight - 100],
     outputRange: [1, 0],
     extrapolate: 'clamp',
@@ -42,7 +42,7 @@ export default function ParallaxScrollView({
 
   const imageTranslateY = scrollY.interpolate({
     inputRange: [0, headerHeight],
-    outputRange: [0, 100],
+    outputRange: [0, -headerHeight * 2.25],
     extrapolate: 'clamp',
   });
 
@@ -50,6 +50,7 @@ export default function ParallaxScrollView({
     <SafeAreaView className={cn('flex-1', className)} style={style}>
       <Animated.ScrollView
         className="flex-1"
+        showsVerticalScrollIndicator={false}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: scrollY } } }],
           { useNativeDriver: true }
@@ -67,7 +68,6 @@ export default function ParallaxScrollView({
               source={headerImage}
               className="w-full h-full"
               style={{
-                opacity: imageOpacity,
                 transform: [{ translateY: imageTranslateY }],
                 resizeMode: 'cover',
               }}

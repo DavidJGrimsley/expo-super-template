@@ -125,7 +125,7 @@ export default function RootLayout() {
           <Stack.Protected guard={shouldShowOnboarding}>
             <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
           </Stack.Protected>
-          <Stack.Protected guard={!shouldShowOnboarding}>
+          <Stack.Protected guard={true}>
             <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
             <Stack.Screen 
               name="eventDisclaimer" 
