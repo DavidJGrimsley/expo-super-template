@@ -4,6 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
 import { EventCounter } from '~/components/EventCounter';
 import { eventConfig } from '@/src/constants/eventConfig';
+import { EventCounterAPI } from '@/src/components/EventCounterAPI';
 
 // Static generation for all event slugs
 export async function generateStaticParams(): Promise<{ counterEvent: string }[]> {
@@ -91,7 +92,7 @@ export default function CounterEvent() {
         />
       </Head>
       <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
-        <EventCounter
+        <EventCounterAPI
           eventTitle={finalConfig.eventTitle}
           eventDescription={finalConfig.eventDescription}
           eventKey={finalEventSlug}
@@ -100,6 +101,15 @@ export default function CounterEvent() {
           targetCount={finalConfig.targetCount}
           maxRewards={finalConfig.maxRewards}
         />
+        {/* <EventCounter
+          eventTitle={finalConfig.eventTitle}
+          eventDescription={finalConfig.eventDescription}
+          eventKey={finalEventSlug}
+          startDate={finalConfig.startDate}
+          endDate={finalConfig.endDate}
+          targetCount={finalConfig.targetCount}
+          maxRewards={finalConfig.maxRewards}
+        /> */}
       </ScrollView>
     </>
   );

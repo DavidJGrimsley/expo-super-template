@@ -7,7 +7,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "server": "node server.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/knewave": "^0.2.3",
@@ -19,8 +20,9 @@
     "@lottiefiles/dotlottie-react": "^0.15.0",
     "@react-native-async-storage/async-storage": "2.1.2",
     "@react-navigation/drawer": "^7.3.9",
-    "@supabase/supabase-js": "^2.54.0",
+    "@supabase/supabase-js": "^2.57.4",
     "clsx": "^2.1.1",
+    "cors": "^2.8.5",
     "date-fns": "^4.1.0",
     "date-fns-tz": "^3.2.0",
     "expo": "53.0.22",
@@ -34,6 +36,7 @@
     "expo-secure-store": "~14.2.4",
     "expo-status-bar": "~2.2.3",
     "expo-web-browser": "~14.2.0",
+    "express": "^5.1.0",
     "lottie-react-native": "7.2.2",
     "nativewind": "^4.1.23",
     "prettier-plugin-tailwindcss": "^0.5.14",

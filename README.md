@@ -244,6 +244,56 @@ Unit and integration tests for the application.
    npm start
    ```
 
+## Server (Generic Counter API)
+
+This repository includes a small Express server at `server.cjs` (project root) that provides a file-backed "generic counter" API with optional Supabase sync. It's useful for simple event counters, per-player contributions, and admin overview endpoints.
+
+Key points
+- Location: `d:\ReactNativeProjects\Template\server.cjs`
+- Data storage: local `data/` directory (created automatically). Each item uses a JSON file named {sanitized_itemName}_counter.json containing count, players, created, lastUpdated.
+- Optional Supabase sync: when SUPABASE_URL and SUPABASE_KEY are provided the server upserts to a table (default `event_counters`) with columns like `item_name`, `count`, `last_updated`. Ensure a unique constraint on `item_name` for upsert to work.
+
+Environment variables
+- SUPABASE_URL — your Supabase URL (optional)
+- SUPABASE_KEY — your Supabase service/anon key (optional)
+- SUPABASE_TABLE — Supabase table name (defaults to `event_counters`)
+- PORT — server port (defaults to 3000)
+- CORS_ORIGIN — allowed CORS origin (defaults to '*')
+
+Main endpoints
+- GET /counter/:itemName
+  - Returns { count, lastUpdated, itemName }
+- POST /counter/:itemName/increment
+  - Body: { "playerId": "player123" } (playerId optional)
+  - Increments global counter, tracks per-player contribution, returns { count, lastUpdated, playerCount, itemName }
+- GET /counter/:itemName/player/:playerId
+  - Returns player-specific contribution plus global count
+- GET /counters
+  - Returns a summary list of all tracked items (itemName, count, lastUpdated, playerCount)
+- GET /health and GET /debug
+  - Health and debug info
+
+Notes
+- The server exposes the same endpoints with an `/api` prefix as well (e.g. `/api/counter/:itemName`).
+- Item filenames are sanitized (lowercased, non-alphanumerics -> `-`) and suffixed with `_counter.json`.
+- If Supabase is configured, the server will attempt to upsert the latest count on each increment; Supabase errors are logged but do not block the response.
+
+Run examples
+- Start server:
+  - Unix/macOS: SUPABASE_URL=... SUPABASE_KEY=... PORT=3000 node server.cjs
+  - Windows (PowerShell): $env:SUPABASE_URL="..."; $env:SUPABASE_KEY="..."; node server.cjs
+- Example curl usage:
+  - Get count: curl http://localhost:3000/counter/my-event
+  - Increment (no player): curl -X POST -H "Content-Type: application/json" -d '{}' http://localhost:3000/counter/my-event/increment
+  - Increment (with player): curl -X POST -H "Content-Type: application/json" -d '{"playerId":"player123"}' http://localhost:3000/counter/my-event/increment
+  - Get player count: curl http://localhost:3000/counter/my-event/player/player123
+  - Get all counters: curl http://localhost:3000/counters
+
+Security & production notes
+- For production, bind to a proper host, configure CORS_ORIGIN, and provide secure Supabase credentials.
+- Consider using process managers (pm2) or containerization and mounting a persistent volume for the `data/` directory.
+- If you rely on Supabase as the canonical store, prefer configuring and migrating the `event_counters` table and rely on the DB rather than file storage.
+
 ## 🎨 Customization Guide
 
 ### Styling with NativeWind
