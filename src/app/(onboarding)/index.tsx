@@ -1,4 +1,4 @@
-
+import React from 'react';
 import { Stack, useRouter } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';

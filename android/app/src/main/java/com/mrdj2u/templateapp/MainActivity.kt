@@ -1,4 +1,4 @@
-package com.templateapp
+package com.mrdj2u.templateapp
 
 import android.os.Build
 import android.os.Bundle

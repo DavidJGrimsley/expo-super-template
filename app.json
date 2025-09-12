@@ -41,18 +41,6 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      [
-        "expo-font",
-        {
-          "fonts": [
-            "./assets/fonts/Modak-Regular.ttf",
-            "./assets/fonts/PressStart2P-Regular.ttf",
-            "./assets/fonts/Roboto-Regular.ttf",
-            "./assets/fonts/Roboto-Bold.ttf",
-            "./assets/fonts/Roboto-Medium.ttf"
-          ]
-        }
-      ],
       "expo-web-browser"
     ],
     "experiments": {

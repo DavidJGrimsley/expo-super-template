@@ -1,9 +1,10 @@
+import React, { useRef, useCallback } from 'react';
 import { Stack, router } from 'expo-router';
 import { View, Text, Dimensions } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { useRef, useCallback } from 'react';
 
-import { Confetti, type ConfettiMethods } from 'react-native-fast-confetti';
+// Import our custom Confetti component and types
+import Confetti, { ConfettiMethods } from '~/components/Confetti';
 
 import { Button } from '~/components/Button';
 import { useOnboardingStore } from '~/store/onboardingStore';
@@ -14,6 +15,8 @@ export default function OnboardingFinalScreen() {
   const { isLoggedIn } = useAuthStore();
   const confettiRef = useRef<ConfettiMethods>(null);
   const exploreBtnRef = useRef<View>(null);
+  const signInBtnRef = useRef<View>(null);
+  const lastCannonSourceRef = useRef<'explore' | 'signin' | null>(null);
 
   const handleCompleteOnboarding = useCallback(() => {
     completeOnboarding();
@@ -25,19 +28,31 @@ export default function OnboardingFinalScreen() {
     router.replace('/sign-in' as any);
   }, [completeOnboarding]);
 
-  const readyCannon = useCallback(() => {
-    if (exploreBtnRef.current) {
-      exploreBtnRef.current.measure((_x, _y, width, height, px, py) => {
+  const handleConfettiEnd = useCallback(() => {
+    if (lastCannonSourceRef.current === 'explore') {
+      console.log('Confetti ended after Explore button');
+      handleCompleteOnboarding();
+    } else if (lastCannonSourceRef.current === 'signin') {
+      console.log('Confetti ended after Sign In button');
+      handleSignInCompleteOnboarding();
+    } else {
+      // Fallback: nothing set, do nothing
+      console.log('Confetti ended with unknown source');
+    }
+  }, [handleCompleteOnboarding, handleSignInCompleteOnboarding]);
+
+  const readyCannon = useCallback((source: 'explore' | 'signin') => {
+    lastCannonSourceRef.current = source;
+    const targetRef = source === 'explore' ? exploreBtnRef : signInBtnRef;
+    console.log(`${source === 'explore' ? 'Explore' : 'Sign In'} button pressed - launching confetti`);
+    if (targetRef.current) {
+      targetRef.current.measure((_x, _y, width, height, px, py) => {
         confettiRef.current?.restart({
           cannonsPositions: [{ x: px + width / 2, y: py + height / 2 }],
         });
-        // Complete onboarding after confetti animation
-        setTimeout(() => {
-          handleCompleteOnboarding();
-        }, 4400); // 400ms blast + 4000ms fall
       });
     }
-  }, [handleCompleteOnboarding]);
+  }, []);
 
 
   return (
@@ -94,8 +109,9 @@ export default function OnboardingFinalScreen() {
               but you can explore most of the app without signing up!
             </Text>
             <Button 
+              ref={signInBtnRef}
               title="Sign In" 
-              onPress={handleSignInCompleteOnboarding}
+              onPress={() => readyCannon('signin')}
             />
           </View>
         )}
@@ -106,6 +122,7 @@ export default function OnboardingFinalScreen() {
         ref={confettiRef}
         blastDuration={400}
         fallDuration={4000}
+        onAnimationEnd={handleConfettiEnd}
         containerStyle={{
           width: Dimensions.get('window').width,
           height: Dimensions.get('window').height,
@@ -116,7 +133,7 @@ export default function OnboardingFinalScreen() {
         <Button
           ref={exploreBtnRef}
           title="Start Exploring"
-          onPress={readyCannon}
+          onPress={() => readyCannon('explore')}
           className="bg-green-500 w-full rounded-xl"
         />
       </View>

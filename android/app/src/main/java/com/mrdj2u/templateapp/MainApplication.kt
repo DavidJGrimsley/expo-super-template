@@ -1,4 +1,4 @@
-package com.templateapp
+package com.mrdj2u.templateapp
 
 import android.app.Application
 import android.content.res.Configuration
