@@ -2,7 +2,7 @@
   "expo": {
     "name": "TemplateApp",
     "slug": "templateapp",
-    "scheme": "template-app",
+    "scheme": "com.templateapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

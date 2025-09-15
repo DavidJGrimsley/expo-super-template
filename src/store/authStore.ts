@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { supabase } from "~/utils/supabaseClient";
@@ -12,7 +11,7 @@ const getStorageItem = async (key: string): Promise<string | null> => {
     if (Platform.OS === 'web') {
       return localStorage.getItem(key);
     } else {
-      return await AsyncStorage.getItem(key);
+      return await SecureStore.getItemAsync(key);
     }
   } catch (error) {
     console.error('Error getting storage item:', error);
@@ -25,7 +24,7 @@ const removeStorageItem = async (key: string): Promise<void> => {
     if (Platform.OS === 'web') {
       localStorage.removeItem(key);
     } else {
-      await AsyncStorage.removeItem(key);
+      await SecureStore.deleteItemAsync(key);
     }
   } catch (error) {
     console.error('Error removing storage item:', error);
