@@ -46,6 +46,7 @@ yarn-error.*
 # Temporary files
 *.tmp
 *.temp
+/temp
 
 app-example
 
