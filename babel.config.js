@@ -6,10 +6,19 @@ module.exports = function (api) {
         'babel-preset-expo',
         {
           unstable_transformImportMeta: true,
-          jsxImportSource: 'nativewind',
         },
       ],
-      'nativewind/babel'
+    ],
+    plugins: [
+      [
+        'module-resolver',
+        {
+          // Uniwind relies on CJS-compatible culori entrypoint in Metro.
+          alias: {
+            culori: 'culori/require',
+          },
+        },
+      ],
     ],
   };
 };

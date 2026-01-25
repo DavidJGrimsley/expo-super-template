@@ -209,4 +209,4 @@ export function HelloWave() {
   );
 }
 
-// Remove StyleSheet - replaced with NativeWind classes
+// Remove StyleSheet - replaced with Uniwind classes

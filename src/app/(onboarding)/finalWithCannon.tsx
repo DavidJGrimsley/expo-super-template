@@ -66,16 +66,16 @@ export default function OnboardingFinalScreen() {
         </Text>
         
         <Text className="text-lg text-gray-600 text-center mb-8 leading-6">
-          Welcome to the Poké Pages community, trainer!
+          Welcome to the Template App community!
         </Text>
         
         <View className="w-full mb-8">
           <View className="flex-row items-start mb-5 px-5">
             <Text className="text-2xl mr-4 w-8 text-center mt-0.5">🎯</Text>
             <View className="flex-1">
-              <Text className="font-semibold text-base text-gray-800 mb-1">Raid Builds</Text>
+              <Text className="font-semibold text-base text-gray-800 mb-1">Guided Setup</Text>
               <Text className="text-sm text-gray-600 leading-5">
-                Access counter strategies for legendary raids
+                Start with flexible building blocks
               </Text>
             </View>
           </View>
@@ -95,7 +95,7 @@ export default function OnboardingFinalScreen() {
             <View className="flex-1">
               <Text className="font-semibold text-base text-gray-800 mb-1">Resources</Text>
               <Text className="text-sm text-gray-600 leading-5">
-                Find guides, tips, and battle strategies
+                Find guides, tips, and best practices
               </Text>
             </View>
           </View>

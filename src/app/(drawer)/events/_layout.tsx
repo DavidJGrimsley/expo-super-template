@@ -15,7 +15,7 @@ export default function EventsLayout() {
       <Stack.Screen 
         name="index" 
         options={{ 
-          title: 'Pokemon Events',
+          title: 'Community Events',
           headerShown: false,
 
           // headerStyle: { height: 56 * 0.9 },

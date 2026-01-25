@@ -1,6 +1,6 @@
-# Echoes of Light - React Native Template
+# Template App - React Native Starter
 
-A comprehensive React Native + Expo template featuring advanced parallax scroll views, interactive game integration, and modern UI components. Built for creating engaging mobile applications with stunning visual effects.
+A comprehensive React Native + Expo template featuring advanced parallax scroll views, interactive modules, and modern UI components. Built for creating engaging mobile applications with flexible theming.
 
 **NOT READY FOR USE** I just need to refine a few things after trying it out once or twice.
 
@@ -9,7 +9,7 @@ A comprehensive React Native + Expo template featuring advanced parallax scroll 
 - **Authentication** - Complete auth system with Supabase
 - **Navigation** - Expo Router with drawer and tab navigation
 - **State Management** - Zustand for global state
-- **Styling** - NativeWind (Tailwind CSS for React Native)
+- **Styling** - Uniwind (Tailwind CSS for React Native)
 - **Animations** - Lottie animations support
 - **TypeScript** - Full TypeScript support
 - **Custom Components** - Pre-built reusable components
@@ -20,7 +20,7 @@ A comprehensive React Native + Expo template featuring advanced parallax scroll 
 - **Navigation**: Expo Router
 - **Authentication**: Supabase
 - **State Management**: Zustand
-- **Styling**: NativeWind (Tailwind CSS)
+- **Styling**: Uniwind (Tailwind CSS)
 - **Animations**: Lottie React Native and Reanimated 4
 - **TypeScript**: Full type safety
 - **Storage**: AsyncStorage + Expo SecureStore
@@ -77,7 +77,7 @@ The template includes a comprehensive color system:
 - **Surface Colors**: `app-surface`, `app-background`, `app-border`
 - **Interactive**: `app-muted`, `app-disabled`, `app-icon`
 
-All colors automatically adapt to light/dark themes via NativeWind classes.
+All colors automatically adapt to light/dark themes via Uniwind classes.
 
 #### Typography Scale
 - **Title**: Large, bold headings (32px)
@@ -94,7 +94,7 @@ All colors automatically adapt to light/dark themes via NativeWind classes.
 4. **Customize Colors**: Edit `src/constants/style/colors.ts`
 5. **Extend Components**: Follow existing patterns for consistency
 
-## � Project Structure
+## 📁 Project Structure
 
 This template follows a clean, scalable folder structure:
 
@@ -219,7 +219,7 @@ Unit and integration tests for the application.
 1. **Clone the repository**
    ```bash
    git clone <your-repo-url>
-   cd TemplateApp
+   cd template-app
    ```
 
 2. **Install dependencies**
@@ -249,7 +249,7 @@ Unit and integration tests for the application.
 This repository includes a small Express server at `server.cjs` (project root) that provides a file-backed "generic counter" API with optional Supabase sync. It's useful for simple event counters, per-player contributions, and admin overview endpoints.
 
 Key points
-- Location: `d:\ReactNativeProjects\Template\server.cjs`
+- Location: `server.cjs`
 - Data storage: local `data/` directory (created automatically). Each item uses a JSON file named {sanitized_itemName}_counter.json containing count, players, created, lastUpdated.
 - Optional Supabase sync: when SUPABASE_URL and SUPABASE_KEY are provided the server upserts to a table (default `event_counters`) with columns like `item_name`, `count`, `last_updated`. Ensure a unique constraint on `item_name` for upsert to work.
 
@@ -296,8 +296,8 @@ Security & production notes
 
 ## 🎨 Customization Guide
 
-### Styling with NativeWind
-This template uses NativeWind for styling with a comprehensive design system:
+### Styling with Uniwind
+This template uses Uniwind for styling with a comprehensive design system:
 
 - **Colors**: Update `src/constants/style/colors.ts` - includes light/dark theme support
 - **Typography**: Modify font families in `tailwind.config.js` and use custom font classes
@@ -382,7 +382,7 @@ export default {
 }
 ```
 
-2. **Update NativeWind Classes** in `tailwind.config.js`:
+2. **Update Uniwind Classes** in `tailwind.config.js`:
 ```javascript
 theme: {
   extend: {
@@ -431,7 +431,7 @@ The template includes Supabase integration:
 - **expo-router**: File-based navigation
 - **@supabase/supabase-js**: Backend integration
 - **zustand**: State management
-- **nativewind**: Tailwind CSS for React Native
+- **uniwind**: Tailwind CSS for React Native
 - **lottie-react-native**: Animations
 
 ### UI & Navigation
@@ -487,7 +487,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 For support or questions:
 - Open an issue on GitHub
-- Email: support@templateapp.app
+- Email: support@example.com
 
 ---
 

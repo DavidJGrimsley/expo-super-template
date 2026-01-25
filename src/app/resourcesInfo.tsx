@@ -42,40 +42,40 @@ export default function AppInfo() {
       <ScreenContent path="app/modal.tsx" title="Thank you">
         <View style={styles.container}>
           <Text style={styles.mainText}>
-            Hello fellow trainers, I appreciate you using my app! This is and always will be free to use and free from ads. Consider it my gift to the community. If you&apos;d like to support then please follow my social media pages or view my portfolio website for more of my work and contact info. Go catch &apos;em all!
+            Thanks for checking out the Template App! This is a generic starter experience designed to help you build your own product. Customize the content, branding, and links to match your community.
           </Text>
           
-          <Text style={styles.followText}>Follow me on:</Text>
+          <Text style={styles.followText}>Follow us on:</Text>
           
           <View style={styles.buttonContainer}>
             <Pressable 
               style={[styles.socialButton, styles.twitterButton]}
-              onPress={() => handleLinkPress('https://twitter.com/MrDJ2U26')}
+              onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text style={styles.buttonText}>🐦 Twitter</Text>
+              <Text style={styles.buttonText}>🐦 Community</Text>
             </Pressable>
             
             <Pressable 
               style={[styles.socialButton, styles.instagramButton]}
-              onPress={() => handleLinkPress('https://instagram.com/OfficialMrDJ')}
+              onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text style={styles.buttonText}>📸 Instagram</Text>
+              <Text style={styles.buttonText}>📸 Updates</Text>
             </Pressable>
             
             <Pressable 
               style={[styles.socialButton, styles.youtubeButton]}
-              onPress={() => handleLinkPress('https://youtube.com/@MrDJsArcade')}
+              onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text style={styles.buttonText}>🎥 YouTube</Text>
+              <Text style={styles.buttonText}>🎥 Demos</Text>
             </Pressable>
           </View>
           
           <Pressable 
             style={styles.portfolioButton}
-            onPress={() => handleLinkPress('https://www.DavidJGrimsley.com')}
+            onPress={() => handleLinkPress('https://example.com')}
           >
-            <Text style={styles.portfolioButtonText}>🌐 Visit My Portfolio</Text>
-            <Text style={styles.portfolioSubtext}>www.DavidJGrimsley.com</Text>
+            <Text style={styles.portfolioButtonText}>🌐 Visit Our Site</Text>
+            <Text style={styles.portfolioSubtext}>www.example.com</Text>
           </Pressable>
           
           <View style={styles.agreementButtonContainer}>

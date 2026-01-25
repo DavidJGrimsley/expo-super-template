@@ -23,33 +23,32 @@ export default function OnboardingWelcomeScreen() {
         
         /> */}
         <Text style={styles.title}>Welcome to</Text>
-        <PrettyText text="Poké Pages" />
+        <PrettyText text="Template App" />
         <Text style={styles.subtitle}>
-          Your ultimate (unofficial) Pokémon companion
+          A flexible starter experience for your product
         </Text>
         
         <View style={styles.featuresContainer}>
           <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>⚔️</Text>
-            <Text style={styles.featureText}>Counter Builds & Strategies</Text>
+            <Text style={styles.featureEmoji}>🧭</Text>
+            <Text style={styles.featureText}>Guided Navigation</Text>
           </View>
           <View style={styles.featureItem}>
             <Text style={styles.featureEmoji}>📊</Text>
             <Text style={styles.featureText}>Community Event Counters</Text>
           </View>
           <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>🎯</Text>
-            <Text style={styles.featureText}>Raid Resources & Guides</Text>
+            <Text style={styles.featureEmoji}>📚</Text>
+            <Text style={styles.featureText}>Resource Guides</Text>
           </View>
           <View style={styles.featureItem}>
             <Text style={styles.featureEmoji}>👥</Text>
-            <Text style={styles.featureText}>Connect with Trainers</Text>
+            <Text style={styles.featureText}>Connect with Communities</Text>
           </View>
         </View>
         
         <Text style={styles.description}>
-          Join thousands of trainers tracking legendary events, sharing strategies, 
-          and building the ultimate raid teams. Let&apos;s catch &apos;em all together!
+          Bring your own brand, copy, and data. Use this template to launch a polished experience for any community.
         </Text>
       </View>
       

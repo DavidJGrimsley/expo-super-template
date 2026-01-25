@@ -49,17 +49,17 @@ export default function OnboardingFinalScreen() {
           style={styles.logo}
           resizeMode="contain"
         /> */}
-        {/* <PrettyText text="Poké Pages" /> */}
+        {/* <PrettyText text="Template App" /> */}
         <Text style={styles.title}>You&apos;re All Set!</Text>
         <Text style={styles.subtitle}>
-          Welcome to the Poké Pages community, trainer!
+          Welcome to the Template App community!
         </Text>
         {/* <View style={styles.featuresContainer}>
           <View style={styles.featureItem}>
             <Text style={styles.featureEmoji}>🎯</Text>
             <Text style={styles.featureText}>
-              <Text style={styles.featureTitle}>Raid Builds</Text>
-              {'\n'}Access counter strategies for legendary raids
+              <Text style={styles.featureTitle}>Guided Setup</Text>
+              {'\n'}Access starter tips for new workflows
             </Text>
           </View>
           

@@ -54,7 +54,7 @@ export default function OnboardingAgreementsScreen() {
                 </View>
               </View>
               <Text style={styles.agreementDescription}>
-                Understand how to use PokePages responsibly and what we expect from our community.
+                Understand how to use Template App responsibly and what we expect from our community.
               </Text>
               <Button
                 title={hasAcceptedTerms ? "Accepted" : "Review & Accept"}

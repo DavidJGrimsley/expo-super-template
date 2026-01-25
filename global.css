@@ -1,31 +1,726 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind utilities must load before Uniwind so generated bindings can reference Tailwind layers. */
+@import 'tailwindcss';
+@import 'uniwind';
 
-/* Mobile web safe area handling */
-@media screen and (max-width: 768px) {
-  body {
-    /* Account for mobile browser UI */
-    padding-bottom: env(safe-area-inset-bottom, 20px);
-    min-height: 100vh;
-    min-height: -webkit-fill-available;
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    min-height: 100svh;
+    background-color: var(--color-background);
+    overscroll-behavior: none;
+  }
+}
+
+/* 
+Colors
+#11181C - Ink Black FOR Light mode Text, Dark mode White/Black
+#F8F8F8 - Bright Snow FOR Dark mode Text, Light mode White/Black
+
+#E9DDEE - Lavender Veil FOR Light mode Background
+#20182D - Midnight Violet FOR Dark mode Background
+
+#A2DDF6 - Frosted Blue FOR Light mode Secondary and Tab Icon Selected
+#A96710 - Copperwood FOR Dark mode Secondary and Tab Icon Selected
+
+#723B80 - Velvet Orchid FOR Light mode Accent and tab Icon Default
+#321E3B - Violet FOR Dark mode Accent and tab Icon Default
+
+#0E668B - Baltic Blue FOR Light mode Tint
+#EEA444 - Golden Orange FOR Dark mode Tint
+
+*/
+
+@layer theme {
+  :root {
+    /* Light defaults */
+    --color-text: #11181C; /* Ink Black */
+    --color-background: #E9DDEE; /* Lavender Veil */
+    --color-secondary: #17A9E8; /* Light Blue */
+    --color-accent: #723B80; /* Velvet Orchid */
+    --color-tint: #0E668B; /* Baltic Blue */
+    --color-icon: #687076; /* Dim Grey */
+    --color-tab-icon-default: #723B80; /* Velvet Orchid */
+    --color-tab-icon-selected: #17A9E8; /* Light Blue */
+    --color-white-or-black: #F8F8F8; /* Bright Snow */
+    --color-white: #F8F8F8; /* Consistent white for overlays, matches text in dark mode */
+    
+    /* Semantic status colors */
+    --color-success: #0d9668; /* Teal Green */
+    --color-error: #c53030; /* Crimson */
+    --color-warning: #b7791f; /* Amber */
+    --color-info: #2b6cb0; /* Steel Blue */
+    
+    /* Code block colors */
+    --color-code-bg: #f5f5f5;
+    --color-code-text: #1a1a2e;
+    --color-code-border: #d1d5db;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-text: #F8F8F8; /* Bright Snow */
+      --color-background: #20182D; /* Midnight Violet */
+      --color-secondary: #A96710; /* Copperwood */
+      --color-accent: #321E3B; /* Violet */
+      --color-tint: #EEA444; /* Golden Orange */
+      --color-icon: #9BA1A6; /* Cool Steel */
+      --color-tab-icon-default: #321E3B; /* Violet */
+      --color-tab-icon-selected: #A96710; /* Copperwood */
+      --color-white-or-black: #11181C; /* Ink Black */
+      
+      /* Semantic status colors (dark mode) */
+      --color-success: #38a169; /* Emerald */
+      --color-error: #fc8181; /* Coral */
+      --color-warning: #f6ad55; /* Tangerine */
+      --color-info: #63b3ed; /* Sky */
+      
+      /* Code block colors (dark mode) */
+      --color-code-bg: #1e1e2e;
+      --color-code-text: #e2e8f0;
+      --color-code-border: #4a5568;
+    }
+  }
+}
+
+/* Custom utility classes */
+@layer utilities {
+  .text-themed {
+    @apply text-(--color-text);
+  }
+
+  .bg-themed {
+    @apply bg-(--color-background);
+  }
+
+  .text-secondary {
+    @apply text-(--color-secondary);
+  }
+
+  .bg-secondary {
+    @apply bg-(--color-secondary);
+  }
+
+  .text-accent {
+    @apply text-(--color-accent);
+  }
+
+  .bg-accent {
+    @apply bg-(--color-accent);
+  }
+
+  .text-tint {
+    @apply text-(--color-tint);
+  }
+
+  .bg-tint {
+    @apply bg-(--color-tint);
+  }
+
+  .text-icon {
+    @apply text-(--color-icon);
+  }
+
+  .bg-icon {
+    @apply bg-(--color-icon);
+  }
+
+  .text-white-or-black {
+    @apply text-(--color-white-or-black);
+  }
+
+  .bg-white-or-black {
+    @apply bg-(--color-white-or-black);
+  }
+
+  .text-success {
+    @apply text-(--color-success);
+  }
+
+  .bg-success {
+    @apply bg-(--color-success);
+  }
+
+  .text-error {
+    @apply text-(--color-error);
+  }
+
+  .bg-error {
+    @apply bg-(--color-error);
+  }
+
+  .text-warning {
+    @apply text-(--color-warning);
+  }
+
+  .bg-warning {
+    @apply bg-(--color-warning);
+  }
+
+  .text-info {
+    @apply text-(--color-info);
+  }
+
+  .bg-info {
+    @apply bg-(--color-info);
+  }
+
+  /* Font families (loaded via Google Fonts on web + expo-font on native) */
+  .font-noto-sans {
+    font-family: "Noto Sans";
+  }
+
+  .font-noto-sans-display {
+    font-family: "Noto Sans Display";
+  }
+
+  .font-noto-serif {
+    font-family: "Noto Serif";
+  }
+
+  .font-noto-serif-display {
+    font-family: "Noto Serif Display";
+  }
+
+  .font-noto-sans-mono {
+    font-family: "Noto Sans Mono";
+  }
+
+  .font-londrina-shadow {
+    font-family: "Londrina Shadow";
+  }
+
+  /* Shared typography primitives */
+  .typo-body {
+    @apply text-base leading-6;
+    font-family: "Noto Sans";
+  }
+
+  .typo-body-semibold {
+    @apply text-base leading-6 font-semibold;
+    font-family: "Noto Sans";
+  }
+
+  .typo-subtitle {
+    @apply text-xl md:text-2xl leading-snug font-semibold;
+    font-family: "Noto Sans Display";
+  }
+
+  .typo-title {
+    @apply text-2xl md:text-4xl leading-tight font-bold;
+    font-family: "Noto Serif Display";
+  }
+
+  .typo-display {
+    @apply text-3xl md:text-5xl leading-tight font-bold;
+    font-family: "Londrina Shadow";
+  }
+
+  .typo-link {
+    @apply text-base leading-6 underline text-(--color-tint);
+    font-family: "Noto Sans";
+  }
+
+  .typo-code {
+    @apply text-sm md:text-base p-[1%] rounded-md leading-relaxed;
+    font-family: "Noto Sans Mono";
+    background-color: var(--color-code-bg);
+    color: var(--color-code-text);
+    border: 1px solid var(--color-code-border);
+  }
+
+  .typo-nav-label {
+    @apply text-xs md:text-sm font-medium text-(--color-text);
+    font-family: "Noto Sans";
+  }
+
+  .typo-h1 {
+    @apply text-3xl md:text-5xl leading-tight font-bold tracking-wide;
+    font-family: "Londrina Shadow";
+  }
+
+  .typo-h2 {
+    @apply text-2xl md:text-4xl leading-tight font-bold;
+    font-family: "Noto Sans Display";
+  }
+
+  .typo-h3 {
+    @apply text-xl md:text-3xl leading-snug font-semibold;
+    font-family: "Noto Serif Display";
+  }
+
+  .typo-h4 {
+    @apply text-lg md:text-2xl leading-snug font-semibold;
+    font-family: "Noto Sans Display";
+  }
+
+  .typo-h5 {
+    @apply text-base md:text-xl leading-snug font-semibold;
+    font-family: "Noto Sans Display";
+  }
+
+  .typo-h6 {
+    @apply text-base md:text-lg leading-snug font-semibold;
+    font-family: "Noto Sans";
+  }
+
+  /* Layout utilities */
+  .side-nav {
+    @apply flex items-center m-[0.5%] w-[90%] max-w-100 md:max-w-150 rounded-[1.5%];
+  }
+
+  .side-nav-text {
+    @apply text-center opacity-50 text-(--color-text) text-xs md:text-sm font-light;
+  }
+
+  /* Shared page width + lead (border-left) blocks */
+  .page-content {
+    @apply w-full max-w-[95%] md:max-w-[80%] self-start;
+  }
+
+  .page-lead {
+    @apply w-full py-[2%];
+    border-left: 4px solid var(--color-secondary);
+    padding-left: 2%;
+    padding-right: 2%;
+  }
+
+  .main-title {
+    /* Title block spacing; width is controlled by `.page-content` */
+    @apply relative w-full pb-[1.2%] pt-[1.2%] text-left;
+  }
+
+  .main-title-text {
+    /* Let `ThemedText` provide the h1 sizing + Londrina Shadow via `typo-h1` */
+    @apply relative;
+  }
+
+  .main-title-text-span {
+    @apply text-(--color-secondary);
+  }
+
+  .main-title-shadow {
+    @apply absolute top-1/2 left-0 -z-10 text-(--color-accent) opacity-15 font-extrabold text-8xl;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .main-title-shadow {
+      opacity: 0.22;
+    }
+  }
+
+  .page-container {
+    @apply flex-1 items-center w-full px-[1%];
+  }
+
+  .content-container {
+    @apply w-full max-w-300;
+  }
+
+  .scroll-cards {
+    @apply grow justify-evenly items-center py-5;
+  }
+
+  .cards-container {
+    @apply flex flex-wrap justify-center items-center;
+  }
+
+  .card {
+    @apply m-[2%] w-[90%] max-w-200;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-(--color-accent) p-[1%] rounded-lg overflow-hidden m-[1%] w-[20%] self-center;
+  }
+
+  .btn-primary-text {
+    @apply text-(--color-secondary) text-center text-base md:text-lg;
+    font-family: "Noto Sans";
+  }
+
+  /* Footer styles */
+  .footer {
+    @apply border-[0.2%] min-h-[5%] m-[1%] p-[1.5%] rounded-[0.5%] items-center justify-center w-[90%] max-w-150 self-center;
+    border-color: var(--color-accent);
+  }
+
+  .footer-text {
+    @apply text-(--color-accent) text-sm md:text-base text-center;
+    font-family: "Noto Sans";
+  }
+
+  /* Home page styles */
+  .home-container {
+    @apply flex-1 mb-[1%];
+  }
+
+  .scroll-home {
+    @apply items-center py-[2%] flex-1;
+  }
+
+  .featured-card-container {
+    @apply items-center p-[2%] my-[2%];
+  }
+
+  /* Highlight component styles */
+  .highlight-view {
+    @apply flex items-center justify-center bg-(--color-tint)/50 rounded-lg overflow-hidden p-[1%] m-[1%] w-[95%] self-center;
+  }
+
+  .highlight-title {
+    @apply text-(--color-text) text-center text-lg md:text-xl font-bold;
+    font-family: "Noto Sans Display";
+  }
+
+  .highlight-caption {
+    @apply text-(--color-accent) text-center p-[0.5%] text-sm md:text-base bg-(--color-secondary)/15 rounded-md;
+    font-family: "Noto Sans";
+  }
+
+  .highlight-description {
+    @apply text-(--color-text) text-center text-base md:text-lg mb-[1%] px-[1%];
+    font-family: "Noto Sans";
+  }
+
+  /* About page styles */
+  .website-container {
+    @apply flex flex-row p-[1%] m-[1%] rounded-[0.5%] border-[0.1%] items-center justify-center w-[85%] max-w-150 self-center bg-(--color-background)/20;
+    border-color: var(--color-accent);
+  }
+
+  .website-text {
+    @apply text-(--color-accent) text-center text-sm md:text-base;
+    font-family: "Noto Sans";
+  }
+
+  .website-button {
+    @apply bg-(--color-accent) text-(--color-secondary) text-center text-base md:text-lg p-[0.5%] rounded-[0.5%];
+    font-family: "Noto Sans";
+  }
+
+  .about-text {
+    @apply text-(--color-text) text-center text-base md:text-lg w-[90%] px-[1%];
+    font-family: "Noto Sans";
+  }
+
+  /* Detail page typography (shared across portfolio + public-facing detail pages) */
+  .detail-title {
+    @apply text-2xl md:text-4xl text-left font-bold text-(--color-tint) ml-[2%] leading-tight;
+    font-family: "Noto Serif Display";
+  }
+
+  .detail-caption {
+    @apply text-base md:text-lg text-right text-(--color-text) mr-[2%] ml-[2%] opacity-85;
+    font-family: "Noto Sans";
+  }
+
+  .detail-subheader {
+    @apply text-lg md:text-xl text-left text-(--color-text) font-semibold;
+    font-family: "Noto Sans Display";
+  }
+
+  /* FireText (web): animates GIF within text + subtle flicker */
+  .firetext-animate {
+    animation:
+      firetext-bgshift 2.2s linear infinite,
+      firetext-flicker 140ms ease-in-out infinite alternate;
+  }
+
+
+@keyframes firetext-bgshift {
+  0% {
+    background-position: 50% 20%;
+  }
+  100% {
+    background-position: 50% 80%;
+  }
+}
+
+@keyframes firetext-flicker {
+  0% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+  .detail-body {
+    @apply text-base md:text-xl text-left text-(--color-text) leading-relaxed;
+    font-family: "Noto Sans";
   }
   
-  /* Ensure tabs don't get cut off on mobile browsers */
-  [role="tablist"] {
-    padding-bottom: env(safe-area-inset-bottom, 20px) !important;
+  .detail-subBody {
+    @apply text-base md:text-lg text-left text-(--color-secondary) leading-relaxed;
+    font-family: "Noto Sans";
   }
-}
 
-/* Fix for iOS Safari viewport */
-html {
-  height: -webkit-fill-available;
-}
+  .detail-image-container {
+    @apply flex-row flex justify-center items-center mx-[2%] my-[2%] w-full self-center h-[15%];
+  }
 
-/* Prevent zoom on input focus for iOS */
-input[type="text"], 
-input[type="email"], 
-input[type="password"], 
-textarea {
-  font-size: 16px !important;
+  .detail-section-header {
+    @apply text-xl md:text-2xl text-left font-bold text-(--color-accent);
+    font-family: "Noto Sans Display";
+  }
+
+  .detail-skill-item {
+    @apply text-left text-sm md:text-base text-(--color-text) font-bold;
+    font-family: "Noto Sans";
+  }
+
+  .detail-meta {
+    @apply text-sm md:text-base;
+    font-family: "Noto Sans";
+  }
+
+  .badge-text {
+    @apply text-xs md:text-sm font-bold;
+    font-family: "Noto Sans";
+  }
+
+  /* Callouts */
+  .notice {
+    @apply bg-(--color-accent) p-[1%] rounded-[0.5%] m-[1%];
+  }
+
+  .notice-text {
+    @apply text-(--color-secondary) text-center text-sm md:text-base;
+    font-family: "Noto Sans";
+  }
+
+  /* ==========================================================================
+   * VERTICAL TAB BAR (Web Desktop)
+   * @EXTRACT: These utilities power the dock-style vertical tab bar.
+   * When extracting to npm/expo module, include these CSS utilities or
+   * convert to inline styles / CSS-in-JS for zero-config usage.
+   * ========================================================================== */
+
+  /* Desktop layout grid: 5% | 75% | 5% | 10% | 5% */
+  .desktop-layout {
+    display: grid;
+    grid-template-columns: 5% 75% 5% 10% 5%;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .desktop-content {
+    grid-column: 2;
+    overflow-y: auto;
+  }
+
+  .desktop-tabbar-column {
+    grid-column: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Pill container for the vertical tab bar */
+  .vert-tabbar-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    border-radius: 24px;
+    background: rgba(128, 128, 128, 0.25);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    gap: 8px;
+    position: fixed;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    transition: all 0.3s ease;
+  }
+
+  /* Individual tab item */
+  .vert-tab-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    gap: 8px;
+  }
+
+  .vert-tab-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .vert-tab-item.active {
+    background: var(--color-accent);
+  }
+
+  /* Tab icon with dock-style scaling */
+  .vert-tab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Proximity-based scaling classes (applied via JS) */
+  .vert-tab-icon.scale-1 { transform: scale(1); }
+  .vert-tab-icon.scale-2 { transform: scale(1.15); }
+  .vert-tab-icon.scale-3 { transform: scale(1.3); }
+  .vert-tab-icon.scale-4 { transform: scale(1.45); }
+
+  /* Tab label - hidden by default, fades in on hover/proximity */
+  .vert-tab-label {
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    max-width: 0;
+    overflow: hidden;
+    transition: opacity 0.2s ease, max-width 0.25s ease;
+    color: var(--color-text);
+  }
+
+  .vert-tab-item:hover .vert-tab-label,
+  .vert-tab-item.show-label .vert-tab-label,
+  .vert-tab-item.active .vert-tab-label {
+    opacity: 1;
+    max-width: 150px;
+  }
+
+  /* Sub-menu container */
+  .vert-submenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.2s ease;
+    opacity: 0;
+  }
+
+  .vert-submenu.expanded {
+    max-height: 400px;
+    opacity: 1;
+  }
+
+  /* Sub-menu items are slightly smaller */
+  .vert-tab-item.sub-item {
+    padding: 6px;
+  }
+
+  .vert-tab-item.sub-item .vert-tab-icon {
+    transform: scale(0.85);
+  }
+
+  .vert-tab-item.sub-item:hover .vert-tab-icon {
+    transform: scale(1);
+  }
+
+  /* Sub-item labels always visible when submenu is expanded */
+  .vert-submenu.expanded .vert-tab-label {
+    opacity: 1;
+    max-width: 150px;
+  }
+
+  /* Main icon hides label when submenu is expanded */
+  .vert-tab-item.parent-expanded .vert-tab-label {
+    opacity: 0;
+    max-width: 0;
+  }
+
+  /* Expansion message - appears to the left of parent icon */
+  .vert-expansion-message {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 8px 12px;
+    margin-right: 12px;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: var(--color-secondary);
+    font-size: 11px;
+    max-width: 200px;
+    text-align: right;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease 0.1s;
+    white-space: normal;
+  }
+
+  .vert-tab-item.parent-expanded .vert-expansion-message {
+    opacity: 1;
+  }
+
+  /* Collapsed toggle for nested pages */
+  .vert-collapsed-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 101;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .vert-collapsed-toggle:hover {
+    transform: scale(1.1);
+    background: var(--color-tint);
+  }
+
+  .vert-collapsed-toggle.expanded {
+    transform: rotate(180deg);
+  }
+
+  /* Overlay when expanded on nested pages */
+  .vert-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .vert-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Slide-in animation for collapsed state */
+  .vert-tabbar-pill.collapsed {
+    transform: translateY(-50%) translateX(120%);
+    opacity: 0;
+  }
+
+  .vert-tabbar-pill.collapsed.slide-in {
+    transform: translateY(-50%) translateX(0);
+    opacity: 1;
+  }
+
+  /* Divider between menu groups */
+  .vert-divider {
+    width: 60%;
+    height: 1px;
+    background: var(--color-text);
+    opacity: 0.2;
+    margin: 4px 0;
+  }
+
+  /* @EXTRACT: Mobile web variant placeholder - implement separate component */
+  /* .mobile-web-tabbar { ... } */
 }

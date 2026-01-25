@@ -35,7 +35,7 @@ supabase-template/         # Complete Supabase backend setup
 *   **Framework:** Expo (React Native)
 *   **Language:** TypeScript
 *   **Routing:** Expo Router (file-based routing)
-*   **Styling:** NativeWind (Tailwind CSS)
+*   **Styling:** Uniwind (Tailwind CSS)
 *   **Backend & Auth:** Supabase
 *   **Animations:** React Native Reanimated, Gesture Handler, Lottie
 *   **Client State:** Zustand stores in `src/store/`
@@ -45,7 +45,7 @@ supabase-template/         # Complete Supabase backend setup
 
 *   **Terminal:** Use ; in between commands (I run windows)
 *   **Language:** All new code and modifications should be in TypeScript. Prefer interfaces over types for object shapes.
-*   **Styling:** This project uses **NativeWind**.
+*   **Styling:** This project uses **Uniwind**.
     *   Apply styles using Tailwind CSS utility classes in the `className` prop.
     *   Use `clsx` or `tailwind-merge` for conditionally applying classes.
     *   Avoid `StyleSheet.create`. For theme configuration, see `tailwind.config.js`.
@@ -136,7 +136,7 @@ When creating new UI components, follow the patterns established in these core c
 
 ## Theme System
 
-This project uses a custom theme system alongside NativeWind:
+This project uses a custom theme system alongside Uniwind:
 - Import from `@/constants/style/theme` 
 - Structure: `Theme` (complete object) or destructured components (`typography`, `colors`, `spacing`, etc.)
 - Apply theme styles consistently with object spreading: `...typography.header`

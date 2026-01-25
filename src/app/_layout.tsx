@@ -30,6 +30,33 @@ import {
   RobotoMono_400Regular,
   RobotoMono_700Bold,
 } from '@expo-google-fonts/roboto-mono';
+import {
+  NotoSans_400Regular,
+  NotoSans_600SemiBold,
+  NotoSans_700Bold,
+} from '@expo-google-fonts/noto-sans';
+import {
+  NotoSansDisplay_400Regular,
+  NotoSansDisplay_600SemiBold,
+  NotoSansDisplay_700Bold,
+} from '@expo-google-fonts/noto-sans-display';
+import {
+  NotoSansMono_400Regular,
+  NotoSansMono_700Bold,
+} from '@expo-google-fonts/noto-sans-mono';
+import {
+  NotoSerif_400Regular,
+  NotoSerif_600SemiBold,
+  NotoSerif_700Bold,
+} from '@expo-google-fonts/noto-serif';
+import {
+  NotoSerifDisplay_400Regular,
+  NotoSerifDisplay_600SemiBold,
+  NotoSerifDisplay_700Bold,
+} from '@expo-google-fonts/noto-serif-display';
+import {
+  LondrinaShadow_400Regular,
+} from '@expo-google-fonts/londrina-shadow';
 
 import { useAuthStore } from '~/store/authStore';
 import { useOnboardingStore } from '~/store/onboardingStore';
@@ -63,6 +90,21 @@ export default function RootLayout() {
     'Roboto Condensed-Bold': RobotoCondensed_700Bold,
     'Roboto Mono': RobotoMono_400Regular,
     'Roboto Mono-Bold': RobotoMono_700Bold,
+    'Noto Sans': NotoSans_400Regular,
+    'Noto Sans-SemiBold': NotoSans_600SemiBold,
+    'Noto Sans-Bold': NotoSans_700Bold,
+    'Noto Sans Display': NotoSansDisplay_400Regular,
+    'Noto Sans Display-SemiBold': NotoSansDisplay_600SemiBold,
+    'Noto Sans Display-Bold': NotoSansDisplay_700Bold,
+    'Noto Sans Mono': NotoSansMono_400Regular,
+    'Noto Sans Mono-Bold': NotoSansMono_700Bold,
+    'Noto Serif': NotoSerif_400Regular,
+    'Noto Serif-SemiBold': NotoSerif_600SemiBold,
+    'Noto Serif-Bold': NotoSerif_700Bold,
+    'Noto Serif Display': NotoSerifDisplay_400Regular,
+    'Noto Serif Display-SemiBold': NotoSerifDisplay_600SemiBold,
+    'Noto Serif Display-Bold': NotoSerifDisplay_700Bold,
+    'Londrina Shadow': LondrinaShadow_400Regular,
   });
 
   const {
