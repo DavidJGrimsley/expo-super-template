@@ -6,116 +6,116 @@
  * You can customize these values to match your app's branding.
  */
 
-const tintColorLight = '#007AFF'; // iOS blue
-const tintColorDark = '#0A84FF';  // iOS blue (dark mode)
-const accentColorLight = '#34C759'; // iOS green
-const accentColorDark = '#32D74B';  // iOS green (dark mode)
+const tintColorLight = '#0E668B';
+const tintColorDark = '#EEA444';
+const accentColorLight = '#723B80';
+const accentColorDark = '#321E3B';
 
 export default {
   light: {
     // Core UI colors
     text: '#11181C',
-    background: '#FFFFFF',
-    white: '#FFFFFF',
+    background: '#E9DDEE',
+    white: '#F8F8F8',
     
     // Primary brand colors
     primary: tintColorLight,      // Main brand color
-    secondary: '#5856D6',         // iOS purple
-    accent: accentColorLight,     // Accent/success color
+    secondary: '#17A9E8',
+    accent: accentColorLight,
     tint: tintColorLight,
     
     // Status colors
-    success: '#34C759',
-    warning: '#FF9500',
-    error: '#FF3B30',
-    info: '#007AFF',
+    success: '#0d9668',
+    warning: '#b7791f',
+    error: '#c53030',
+    info: '#2b6cb0',
     
     // Surface colors
-    surface: '#F2F2F7',
-    surfaceSecondary: '#E5E5EA',
+    surface: '#F8F8F8',
+    surfaceSecondary: '#F2E9F5',
     
     // Interactive elements
     icon: '#687076',
-    tabActive: '#687076',
-    tabInactive: tintColorLight,
+    tabActive: '#17A9E8',
+    tabInactive: accentColorLight,
     
     // Borders and dividers
-    border: '#E1E1E1',
-    divider: '#C6C6C8',
+    border: 'rgba(114, 59, 128, 0.2)',
+    divider: 'rgba(114, 59, 128, 0.3)',
     
     // Component-specific colors
-    card: '#FFFFFF',
-    notification: '#FF3B30',
+    card: '#F8F8F8',
+    notification: '#c53030',
     
     // Additional semantic colors
-    muted: '#8E8E93',
-    disabled: '#C7C7CC',
+    muted: '#687076',
+    disabled: '#9BA1A6',
     
     // Legacy/compatibility colors
-    brown: '#8d6346ff',
-    flag: '#FF9800',
+    brown: '#723B80',
+    flag: '#17A9E8',
     
     // Build card colors (can be used for different categories)
-    red: '#FF3B30',
-    lightRed: '#FFEBEE',
-    purple: '#5856D6',
-    purpleBackground: '#F3F2FF',
-    blue: '#007AFF',
-    blueBackground: '#EBF4FF',
-    green: accentColorLight,
-    greenBackground: '#F0FFF4',
+    red: '#c53030',
+    lightRed: '#FDEDED',
+    purple: '#723B80',
+    purpleBackground: '#F1E6F4',
+    blue: '#0E668B',
+    blueBackground: '#E1F0F6',
+    green: '#0d9668',
+    greenBackground: '#DDF6ED',
   },
   dark: {
     // Core UI colors
-    text: '#ECEDEE',
-    background: '#151718',
+    text: '#F8F8F8',
+    background: '#20182D',
     
     // Primary brand colors
     primary: tintColorDark,       // Main brand color
-    secondary: '#5E5CE6',         // iOS purple (dark mode)
-    accent: accentColorDark,      // Accent/success color
+    secondary: '#A96710',
+    accent: accentColorDark,
     tint: tintColorDark,
     
     // Status colors
-    success: '#32D74B',
-    warning: '#FF9F0A',
-    error: '#FF453A',
-    info: '#0A84FF',
+    success: '#38a169',
+    warning: '#f6ad55',
+    error: '#fc8181',
+    info: '#63b3ed',
     
     // Surface colors
-    surface: '#1C1C1E',
-    surfaceSecondary: '#2C2C2E',
+    surface: '#11181C',
+    surfaceSecondary: '#1A1224',
     
     // Interactive elements
     icon: '#9BA1A6',
-    tabActive: tintColorDark,
-    tabInactive: '#9BA1A6',
+    tabActive: '#A96710',
+    tabInactive: accentColorDark,
     
     // Borders and dividers
-    border: '#38383A',
-    divider: '#48484A',
+    border: 'rgba(50, 30, 59, 0.3)',
+    divider: 'rgba(50, 30, 59, 0.4)',
     
     // Component-specific colors
-    card: '#1C1C1E',
-    notification: '#FF453A',
+    card: '#11181C',
+    notification: '#fc8181',
     
     // Additional semantic colors
-    muted: '#8E8E93',
-    disabled: '#48484A',
+    muted: '#9BA1A6',
+    disabled: '#687076',
     
     // Legacy/compatibility colors (adjusted for dark mode)
-    brown: '#CD853F',
-    flag: '#FFA726',
+    brown: '#A96710',
+    flag: '#A96710',
     
     // Build card colors (dark mode variants)
-    red: '#FF453A',
-    lightRed: '#2D1B1B',
-    purple: '#5E5CE6',
-    purpleBackground: '#211F2E',
-    blue: '#0A84FF',
-    blueBackground: '#1B252E',
-    green: accentColorDark,
-    greenBackground: '#1B2E1F',
+    red: '#fc8181',
+    lightRed: '#2C1A24',
+    purple: '#321E3B',
+    purpleBackground: '#24172C',
+    blue: '#63b3ed',
+    blueBackground: '#1B2A33',
+    green: '#38a169',
+    greenBackground: '#1A2E24',
   },
 };
 
@@ -126,8 +126,8 @@ export default {
 export const ExtendedColors = {
   light: {
     // Gradient colors
-    gradientStart: '#007AFF',
-    gradientEnd: '#5856D6',
+    gradientStart: '#723B80',
+    gradientEnd: '#17A9E8',
     
     // Shadow colors
     shadowPrimary: 'rgba(0, 0, 0, 0.1)',
@@ -138,13 +138,13 @@ export const ExtendedColors = {
     backdrop: 'rgba(0, 0, 0, 0.25)',
     
     // Highlight colors
-    highlight: 'rgba(0, 122, 255, 0.1)',
-    selection: 'rgba(0, 122, 255, 0.2)',
+    highlight: 'rgba(14, 102, 139, 0.12)',
+    selection: 'rgba(114, 59, 128, 0.2)',
   },
   dark: {
     // Gradient colors
-    gradientStart: '#0A84FF',
-    gradientEnd: '#5E5CE6',
+    gradientStart: '#321E3B',
+    gradientEnd: '#A96710',
     
     // Shadow colors
     shadowPrimary: 'rgba(0, 0, 0, 0.3)',
@@ -155,8 +155,7 @@ export const ExtendedColors = {
     backdrop: 'rgba(0, 0, 0, 0.45)',
     
     // Highlight colors
-    highlight: 'rgba(10, 132, 255, 0.15)',
-    selection: 'rgba(10, 132, 255, 0.25)',
+    highlight: 'rgba(238, 164, 68, 0.18)',
+    selection: 'rgba(50, 30, 59, 0.3)',
   },
 };
-

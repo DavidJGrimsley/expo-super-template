@@ -5,57 +5,56 @@ module.exports = {
     "./constants/**/*.{js,jsx,ts,tsx}", // In case you add React components to constants later
     "./app.json", // Expo configuration that might reference classes
   ],
-  presets: [require("nativewind/preset")],
   theme: {
     extend: {
       colors: {
-        // Main app theme colors (light mode defaults)
-        'app-primary': '#007AFF',        // iOS blue
-        'app-secondary': '#5856D6',      // iOS purple
-        'app-background': '#FFFFFF',     // white
-        'app-surface': '#F2F2F7',        // light gray surface
-        'app-accent': '#34C759',         // iOS green
-        'app-text': '#11181C',           // dark text
-        'app-muted': '#8E8E93',          // muted text
-        'app-border': '#E1E1E1',         // light border
+        // Main app theme colors (light mode defaults aligned to global.css tokens)
+        'app-primary': '#723B80',
+        'app-secondary': '#17A9E8',
+        'app-background': '#E9DDEE',
+        'app-surface': '#F8F8F8',
+        'app-accent': '#723B80',
+        'app-text': '#11181C',
+        'app-muted': '#687076',
+        'app-border': 'rgba(114, 59, 128, 0.2)',
         
         // Status colors
-        'app-success': '#34C759',        // green
-        'app-warning': '#FF9500',        // orange
-        'app-error': '#FF3B30',          // red
-        'app-info': '#007AFF',           // blue
+        'app-success': '#0d9668',
+        'app-warning': '#b7791f',
+        'app-error': '#c53030',
+        'app-info': '#2b6cb0',
         
         // Interactive elements
-        'app-icon': '#687076',           // icon color
-        'app-disabled': '#C7C7CC',       // disabled state
+        'app-icon': '#687076',
+        'app-disabled': '#9BA1A6',
         
         // Legacy/compatibility colors (for existing components)
-        'app-brown': '#8d6346ff',        // raw umber (brown)
-        'app-white': '#fbfbfbff',        // white
-        'app-flag': '#FF9800',           // flag orange
-        'app-red': '#FF3B30',            // red
-        'app-purple': '#5856D6',         // purple
-        'app-blue': '#007AFF',           // blue
-        'app-green': '#34C759',          // green
+        'app-brown': '#723B80',
+        'app-white': '#F8F8F8',
+        'app-flag': '#17A9E8',
+        'app-red': '#c53030',
+        'app-purple': '#723B80',
+        'app-blue': '#0E668B',
+        'app-green': '#0d9668',
         
         // Dark mode variants (can be used with dark: prefix)
         dark: {
-          'app-primary': '#0A84FF',      // iOS blue (dark)
-          'app-secondary': '#5E5CE6',    // iOS purple (dark)
-          'app-background': '#151718',   // dark background
-          'app-surface': '#1C1C1E',      // dark surface
-          'app-accent': '#32D74B',       // iOS green (dark)
-          'app-text': '#ECEDEE',         // light text
-          'app-muted': '#8E8E93',        // muted text (same)
-          'app-border': '#38383A',       // dark border
+          'app-primary': '#321E3B',
+          'app-secondary': '#A96710',
+          'app-background': '#20182D',
+          'app-surface': '#11181C',
+          'app-accent': '#321E3B',
+          'app-text': '#F8F8F8',
+          'app-muted': '#9BA1A6',
+          'app-border': 'rgba(50, 30, 59, 0.3)',
           
-          'app-success': '#32D74B',      // green (dark)
-          'app-warning': '#FF9F0A',      // orange (dark)
-          'app-error': '#FF453A',        // red (dark)
-          'app-info': '#0A84FF',         // blue (dark)
+          'app-success': '#38a169',
+          'app-warning': '#f6ad55',
+          'app-error': '#fc8181',
+          'app-info': '#63b3ed',
           
-          'app-icon': '#9BA1A6',         // icon color (dark)
-          'app-disabled': '#48484A',     // disabled state (dark)
+          'app-icon': '#9BA1A6',
+          'app-disabled': '#687076',
         }
       },
       fontFamily: {
@@ -67,6 +66,12 @@ module.exports = {
         'roboto-mono': ['RobotoMono'],
         'molle': ['Molle'],
         'knewave': ['Knewave'],
+        'noto-sans': ['"Noto Sans"'],
+        'noto-sans-display': ['"Noto Sans Display"'],
+        'noto-serif': ['"Noto Serif"'],
+        'noto-serif-display': ['"Noto Serif Display"'],
+        'noto-sans-mono': ['"Noto Sans Mono"'],
+        'londrina-shadow': ['"Londrina Shadow"'],
       },
       spacing: {
         '18': '4.5rem',     // Custom spacing

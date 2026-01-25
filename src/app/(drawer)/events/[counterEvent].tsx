@@ -36,7 +36,7 @@ export default function CounterEvent() {
     }
   }
   
-  // Get the event configuration for this Pokemon
+  // Get the event configuration for this event
   const config = eventSlug ? eventConfig[eventSlug as keyof typeof eventConfig] : null;
   
   // If no config found, try the first available event as fallback

@@ -46,7 +46,7 @@ export default function OnboardingWelcomeScreen() {
           style={styles.logo}
           resizeMode="contain"
         /> */}
-        {/* <PrettyText text="Poké Pages" /> */}
+        {/* <PrettyText text="Template App" /> */}
         
         <Text style={styles.title}>Legal Agreements</Text>
         

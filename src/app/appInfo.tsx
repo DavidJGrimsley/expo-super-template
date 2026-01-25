@@ -40,38 +40,38 @@ export default function AppInfo() {
       <ScreenContent path="app/modal.tsx" title="Thank you">
         <View className="p-6 gap-8 bg-purple-100">
           <Text className="text-base text-black text-center mb-3 leading-relaxed">
-            Hello fellow trainers, I appreciate you using my app! This is and always will be free to use and free from ads. Consider it my gift to the community. If you&apos;d like to support then please follow my social media pages or view my portfolio website for more of my work and contact info. Go catch &apos;em all!
+            Thanks for checking out the Template App! This is a generic starter experience designed to help you build your own product. Customize the content, branding, and links to match your community.
           </Text>
-          <Text className="text-lg font-medium text-purple-900 text-center mb-3">Follow me on:</Text>
+          <Text className="text-lg font-medium text-purple-900 text-center mb-3">Follow us on:</Text>
           <View className="flex-row flex-wrap justify-center gap-4">
             <Pressable 
               className="py-4 px-6 rounded-3xl min-w-[120px] items-center shadow-sm"
               style={{ backgroundColor: '#1DA1F2' }}
-              onPress={() => handleLinkPress('https://twitter.com/MrDJ2U26')}
+              onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text className="text-white text-base font-semibold">🐦 Twitter</Text>
+              <Text className="text-white text-base font-semibold">🐦 Community</Text>
             </Pressable>
             <Pressable 
               className="py-4 px-6 rounded-3xl min-w-[120px] items-center shadow-sm"
               style={{ backgroundColor: '#E4405F' }}
-              onPress={() => handleLinkPress('https://instagram.com/OfficialMrDJ')}
+              onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text className="text-white text-base font-semibold">📸 Instagram</Text>
+              <Text className="text-white text-base font-semibold">📸 Updates</Text>
             </Pressable>
             <Pressable 
               className="py-4 px-6 rounded-3xl min-w-[120px] items-center shadow-sm"
               style={{ backgroundColor: '#FF0000' }}
-              onPress={() => handleLinkPress('https://youtube.com/@MrDJsArcade')}
+              onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text className="text-white text-base font-semibold">🎥 YouTube</Text>
+              <Text className="text-white text-base font-semibold">🎥 Demos</Text>
             </Pressable>
           </View>
           <Pressable 
             className="bg-green-600 py-6 px-8 rounded-lg items-center shadow-lg mt-3"
-            onPress={() => handleLinkPress('https://www.DavidJGrimsley.com')}
+            onPress={() => handleLinkPress('https://example.com')}
           >
-            <Text className="text-white text-lg font-bold mb-1">🌐 Visit My Portfolio</Text>
-            <Text className="text-purple-300 text-sm font-medium">www.DavidJGrimsley.com</Text>
+            <Text className="text-white text-lg font-bold mb-1">🌐 Visit Our Site</Text>
+            <Text className="text-purple-300 text-sm font-medium">www.example.com</Text>
           </Pressable>
           <View className="flex-row justify-between gap-4 mt-3">
             <Pressable 

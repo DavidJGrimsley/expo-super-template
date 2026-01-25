@@ -270,7 +270,7 @@ export function DevComponents() {
             <GuidelineItem 
               icon="paintbrush.fill" 
               iconColor={currentColors.primary}
-              title="NativeWind Integration" 
+              title="Uniwind Integration" 
               description="Components use Tailwind CSS classes (app-primary, app-surface, etc.) for consistent styling."
             />
             <GuidelineItem 
