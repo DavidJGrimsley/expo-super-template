@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Platform, View, Text, StyleSheet } from 'react-native';
+import { Platform, View, Text } from 'react-native';
 import Colors from '~/constants/style/colors';
 import { useColorScheme } from '~/hooks/useColorScheme';
 
@@ -98,10 +98,22 @@ export const Frame: React.FC<FrameProps> = ({
     console.error('Frame loading error:', error);
   };
 
+  const iframeOpacityClass = opacity >= 0.9
+    ? 'opacity-100'
+    : opacity >= 0.75
+      ? 'opacity-75'
+      : opacity >= 0.5
+        ? 'opacity-50'
+        : opacity > 0
+          ? 'opacity-25'
+          : 'opacity-0';
+
+  const iframePointerClass = pointerEvents === 'none' ? 'pointer-events-none' : 'pointer-events-auto';
+
   // Loading indicator component
   const LoadingIndicator = () => (
-    <View style={styles.loadingContainer}>
-      <Text style={[styles.loadingText, { color: Colors[colorScheme].text }]}>
+    <View className="absolute inset-0 items-center justify-center bg-black/10 z-10">
+      <Text className="text-base font-medium" style={{ color: Colors[colorScheme].text }}>
         Loading...
       </Text>
     </View>
@@ -109,11 +121,11 @@ export const Frame: React.FC<FrameProps> = ({
 
   // Error indicator component
   const ErrorIndicator = () => (
-    <View style={styles.errorContainer}>
-      <Text style={[styles.errorText, { color: Colors[colorScheme].text }]}>
+    <View className="absolute inset-0 items-center justify-center bg-red-500/10 z-10 p-5">
+      <Text className="text-base font-medium text-center mb-2" style={{ color: Colors[colorScheme].text }}>
         Failed to load content
       </Text>
-      <Text style={[styles.errorSubtext, { color: Colors[colorScheme].text }]}>
+      <Text className="text-xs text-center opacity-70" style={{ color: Colors[colorScheme].text }}>
         {src}
       </Text>
     </View>
@@ -121,14 +133,14 @@ export const Frame: React.FC<FrameProps> = ({
 
   // Mobile fallback for local games
   const MobileGameFallback = () => (
-    <View style={styles.fallbackContainer}>
-      <Text style={[styles.fallbackText, { color: Colors[colorScheme].text }]}>
+    <View className="flex-1 items-center justify-center bg-black/5 p-5">
+      <Text className="text-2xl font-semibold text-center mb-2" style={{ color: Colors[colorScheme].text }}>
         🎮 Game Available on Web
       </Text>
-      <Text style={[styles.fallbackSubtext, { color: Colors[colorScheme].text }]}>
+      <Text className="text-base text-center mb-3 opacity-80" style={{ color: Colors[colorScheme].text }}>
         This interactive game content is only available when running on web platform
       </Text>
-      <Text style={[styles.fallbackUrl, { color: Colors[colorScheme].text }]}>
+      <Text className="text-xs text-center opacity-60 font-mono" style={{ color: Colors[colorScheme].text }}>
         Open in a web browser to play
       </Text>
     </View>
@@ -137,26 +149,20 @@ export const Frame: React.FC<FrameProps> = ({
   if (Platform.OS === 'web') {
     // Web platform - use iframe
     return (
-      <div
+      <View
         className={className}
-        style={containerStyle[0]}
+        style={containerStyle}
+        // @ts-ignore - web-only events
         onMouseEnter={onMouseEnter}
+        // @ts-ignore - web-only events
         onMouseLeave={onMouseLeave}
+        // @ts-ignore - web-only events
         onClick={onClick}
       >
         <iframe
           title={title}
           src={resolvedSrc}
-          style={{
-            width: '100%',
-            height: '100%',
-            border: 'none',
-            borderRadius: 'inherit',
-            overflow: 'hidden',
-            pointerEvents,
-            opacity,
-            transition: 'opacity 0.2s ease',
-          }}
+          className={`w-full h-full border-0 overflow-hidden transition-opacity duration-200 rounded-[inherit] ${iframePointerClass} ${iframeOpacityClass}`}
           allowFullScreen={allowFullScreen}
           id={id}
           onLoad={handleLoadEnd}
@@ -164,7 +170,7 @@ export const Frame: React.FC<FrameProps> = ({
         />
         {isLoading && <LoadingIndicator />}
         {hasError && <ErrorIndicator />}
-      </div>
+      </View>
     );
   } else {
     // Mobile platforms - check if it's a local file without server URL
@@ -229,71 +235,5 @@ export const requestFullscreen = (frameId: string) => {
     console.warn('Fullscreen is only supported on web platform');
   }
 };
-
-const styles = StyleSheet.create({
-  loadingContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.1)',
-    zIndex: 10,
-  },
-  loadingText: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
-  errorContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 0, 0, 0.1)',
-    zIndex: 10,
-    padding: 20,
-  },
-  errorText: {
-    fontSize: 16,
-    fontWeight: '500',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  errorSubtext: {
-    fontSize: 12,
-    textAlign: 'center',
-    opacity: 0.7,
-  },
-  fallbackContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.05)',
-    padding: 20,
-  },
-  fallbackText: {
-    fontSize: 24,
-    fontWeight: '600',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  fallbackSubtext: {
-    fontSize: 16,
-    textAlign: 'center',
-    marginBottom: 12,
-    opacity: 0.8,
-  },
-  fallbackUrl: {
-    fontSize: 12,
-    textAlign: 'center',
-    opacity: 0.6,
-    fontFamily: 'monospace',
-  },
-});
 
 export default Frame;

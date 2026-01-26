@@ -1,15 +1,13 @@
 import React from 'react';
 import { 
   View, 
-  Text, 
   ScrollView, 
-  StyleSheet, 
   SafeAreaView 
 } from 'react-native';
 
 import documentsData from '~/constants/documents.json';
 import ErrorMessage from '~/components/meta/Error';
-import { theme } from '~/constants/style/theme';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 type DocumentType = 'termsOfService' | 'privacyPolicy';
 
@@ -31,7 +29,7 @@ export const DocumentPage: React.FC<DocumentPageProps> = ({ documentType }) => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView className="flex-1 bg-background">
       {!isValidDocument ? (
         <ErrorMessage
           title="Document Error"
@@ -39,16 +37,22 @@ export const DocumentPage: React.FC<DocumentPageProps> = ({ documentType }) => {
           error={`Document data for '${documentType}' is missing or invalid.`}
         />
       ) : (
-        <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={true}>
-          <View style={styles.content}>
-            <Text style={styles.headerTitle}>{getTitle()}</Text>
-            <Text style={styles.lastUpdated}>
+        <ScrollView className="flex-1" showsVerticalScrollIndicator={true}>
+          <View className="p-6">
+            <ThemedText headingLevel={2} visualHeadingLevel={2} className="text-themed text-center mb-2">
+              {getTitle()}
+            </ThemedText>
+            <ThemedText className="text-secondary text-center mb-8">
               Last Updated: {(document as any).lastUpdated || (document as any).effectiveDate}
-            </Text>
+            </ThemedText>
             {document.sections.map((section, index) => (
-              <View key={index} style={styles.section}>
-                <Text style={styles.sectionTitle}>{section.title}</Text>
-                <Text style={styles.sectionContent}>{section.content}</Text>
+              <View key={index} className="mb-6">
+                <ThemedText type="subtitle" className="text-themed mb-3 border-b border-secondary pb-2">
+                  {section.title}
+                </ThemedText>
+                <ThemedText className="text-secondary">
+                  {section.content}
+                </ThemedText>
               </View>
             ))}
           </View>
@@ -57,43 +61,3 @@ export const DocumentPage: React.FC<DocumentPageProps> = ({ documentType }) => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.light.white,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  content: {
-    padding: theme.spacing.lg,
-  },
-  headerTitle: {
-    ...theme.typography.header,
-    color: theme.colors.light.text,
-    textAlign: 'center',
-    marginBottom: theme.spacing.sm,
-  },
-  lastUpdated: {
-    ...theme.typography.copy,
-    color: theme.colors.light.brown,
-    textAlign: 'center',
-    marginBottom: theme.spacing.xxl,
-  },
-  section: {
-    marginBottom: theme.spacing.lg,
-  },
-  sectionTitle: {
-    ...theme.typography.subheader,
-    color: theme.colors.light.text,
-    marginBottom: theme.spacing.md,
-    paddingBottom: theme.spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.light.secondary,
-  },
-  sectionContent: {
-    ...theme.typography.copy,
-    color: theme.colors.light.brown,
-  },
-});

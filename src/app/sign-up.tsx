@@ -1,5 +1,6 @@
-import { View, Text } from 'react-native';
-import { ScreenContent } from '@/src/components/ui/ScreenContent';
+import { View } from 'react-native';
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 import Account from '@/src/components/Auth/Account';
 import { useAuthStore } from '~/store/authStore';
 
@@ -9,17 +10,19 @@ export default function SignUpScreen() {
   // This screen should only be accessible when logged in but profile incomplete
   if (!session) {
     return (
-      <ScreenContent path="app/sign-up.tsx" title="Welcome to TemplateApp">
+      <PageShell title="Welcome to TemplateApp" subtitle="Complete your profile.">
         <View>
-          <Text className="text-base text-black text-center">Please sign in first to complete your profile.</Text>
+          <ThemedText className="text-secondary text-center">
+            Please sign in first to complete your profile.
+          </ThemedText>
         </View>
-      </ScreenContent>
+      </PageShell>
     );
   }
 
   return (
-    <ScreenContent path="app/sign-up.tsx" title="Complete Your Profile">
+    <PageShell title="Complete Your Profile">
       <Account session={session} isSignUp={true} />
-    </ScreenContent>
+    </PageShell>
   );
 }

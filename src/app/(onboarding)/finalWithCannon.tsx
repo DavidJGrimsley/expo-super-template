@@ -1,6 +1,6 @@
 import React, { useRef, useCallback } from 'react';
 import { Stack, router } from 'expo-router';
-import { View, Text, Dimensions } from 'react-native';
+import { View, Dimensions } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
 // Import our custom Confetti component and types
@@ -9,6 +9,7 @@ import Confetti, { ConfettiMethods } from '~/components/Confetti';
 import { Button } from '~/components/Button';
 import { useOnboardingStore } from '~/store/onboardingStore';
 import { useAuthStore } from '~/store/authStore';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 export default function OnboardingFinalScreen() {
   const { completeOnboarding } = useOnboardingStore();
@@ -56,58 +57,58 @@ export default function OnboardingFinalScreen() {
 
 
   return (
-    <View className="flex-1 bg-gray-50 p-5">
+    <View className="flex-1 bg-themed p-5">
       <Stack.Screen options={{ title: '' }} />
       <StatusBar style="auto" />
       
       <View className="flex-1 items-center justify-center py-10">
-        <Text className="text-3xl font-bold text-gray-800 text-center mb-3">
+        <ThemedText type="title" className="text-themed text-center mb-3">
           You&apos;re All Set!
-        </Text>
+        </ThemedText>
         
-        <Text className="text-lg text-gray-600 text-center mb-8 leading-6">
+        <ThemedText className="text-secondary text-center mb-8">
           Welcome to the Template App community!
-        </Text>
+        </ThemedText>
         
         <View className="w-full mb-8">
           <View className="flex-row items-start mb-5 px-5">
-            <Text className="text-2xl mr-4 w-8 text-center mt-0.5">🎯</Text>
+            <ThemedText className="text-2xl mr-4 w-8 text-center mt-0.5">🎯</ThemedText>
             <View className="flex-1">
-              <Text className="font-semibold text-base text-gray-800 mb-1">Guided Setup</Text>
-              <Text className="text-sm text-gray-600 leading-5">
+              <ThemedText className="font-semibold text-base text-themed mb-1">Guided Setup</ThemedText>
+              <ThemedText className="text-sm text-secondary">
                 Start with flexible building blocks
-              </Text>
+              </ThemedText>
             </View>
           </View>
           
           <View className="flex-row items-start mb-5 px-5">
-            <Text className="text-2xl mr-4 w-8 text-center mt-0.5">📊</Text>
+            <ThemedText className="text-2xl mr-4 w-8 text-center mt-0.5">📊</ThemedText>
             <View className="flex-1">
-              <Text className="font-semibold text-base text-gray-800 mb-1">Event Counters</Text>
-              <Text className="text-sm text-gray-600 leading-5">
+              <ThemedText className="font-semibold text-base text-themed mb-1">Event Counters</ThemedText>
+              <ThemedText className="text-sm text-secondary">
                 Track community progress on special events
-              </Text>
+              </ThemedText>
             </View>
           </View>
           
           <View className="flex-row items-start mb-5 px-5">
-            <Text className="text-2xl mr-4 w-8 text-center mt-0.5">📚</Text>
+            <ThemedText className="text-2xl mr-4 w-8 text-center mt-0.5">📚</ThemedText>
             <View className="flex-1">
-              <Text className="font-semibold text-base text-gray-800 mb-1">Resources</Text>
-              <Text className="text-sm text-gray-600 leading-5">
+              <ThemedText className="font-semibold text-base text-themed mb-1">Resources</ThemedText>
+              <ThemedText className="text-sm text-secondary">
                 Find guides, tips, and best practices
-              </Text>
+              </ThemedText>
             </View>
           </View>
         </View>
         
         {!isLoggedIn && (
-          <View className="bg-blue-50 rounded-xl p-4 w-full mb-5">
-            <Text className="text-base font-semibold text-blue-800 mb-2">💡 Tip</Text>
-            <Text className="text-sm text-blue-800 leading-5 mb-2">
+          <View className="bg-accent rounded-xl p-4 w-full mb-5">
+            <ThemedText className="text-white font-semibold mb-2">💡 Tip</ThemedText>
+            <ThemedText className="text-white mb-2">
               Some features like social interactions will require creating an account, 
               but you can explore most of the app without signing up!
-            </Text>
+            </ThemedText>
             <Button 
               ref={signInBtnRef}
               title="Sign In" 
@@ -134,7 +135,7 @@ export default function OnboardingFinalScreen() {
           ref={exploreBtnRef}
           title="Start Exploring"
           onPress={() => readyCannon('explore')}
-          className="bg-green-500 w-full rounded-xl"
+          style={{ backgroundColor: '#38a169', borderRadius: 12, width: '100%' }}
         />
       </View>
     </View>

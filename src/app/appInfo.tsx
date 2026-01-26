@@ -1,14 +1,13 @@
 import { Stack, Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, Text, View, Pressable, Linking } from 'react-native';
+import { Platform, View, Pressable, Linking } from 'react-native';
 import { useState } from 'react';
 
-import { ScreenContent } from '@/src/components/ui/ScreenContent';
 import { ShowAgreement } from '@/src/components/dox/ShowAgreement';
 import { useAuthStore } from '~/store/authStore';
-import { Button } from '~/components/Button';
-import { Container } from '@/src/components/ui/Container';
 import { useOnboardingStore } from '~/store/onboardingStore';
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 export default function AppInfo() {
   const [showAgreementModal, setShowAgreementModal] = useState(false);
@@ -37,95 +36,99 @@ export default function AppInfo() {
   return (
     <>
       <Stack.Screen options={{ title: '' }} />
-      <ScreenContent path="app/modal.tsx" title="Thank you">
-        <View className="p-6 gap-8 bg-purple-100">
-          <Text className="text-base text-black text-center mb-3 leading-relaxed">
-            Thanks for checking out the Template App! This is a generic starter experience designed to help you build your own product. Customize the content, branding, and links to match your community.
-          </Text>
-          <Text className="text-lg font-medium text-purple-900 text-center mb-3">Follow us on:</Text>
+      <PageShell title="Thank you" subtitle="Template-ready, UniWind-first starter layout.">
+        <View className="gap-6">
+          <ThemedText className="text-secondary text-center">
+            Thanks for checking out the Template App! This is a generic starter experience designed to
+            help you build your own product. Customize the content, branding, and links to match your community.
+          </ThemedText>
+
+          <ThemedText type="subtitle" className="text-themed text-center">
+            Follow us on:
+          </ThemedText>
+
           <View className="flex-row flex-wrap justify-center gap-4">
-            <Pressable 
-              className="py-4 px-6 rounded-3xl min-w-[120px] items-center shadow-sm"
+            <Pressable
+              className="py-4 px-6 rounded-3xl min-w-32 items-center shadow-sm"
               style={{ backgroundColor: '#1DA1F2' }}
               onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text className="text-white text-base font-semibold">🐦 Community</Text>
+              <ThemedText className="text-white text-base font-semibold">🐦 Community</ThemedText>
             </Pressable>
-            <Pressable 
-              className="py-4 px-6 rounded-3xl min-w-[120px] items-center shadow-sm"
+            <Pressable
+              className="py-4 px-6 rounded-3xl min-w-32 items-center shadow-sm"
               style={{ backgroundColor: '#E4405F' }}
               onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text className="text-white text-base font-semibold">📸 Updates</Text>
+              <ThemedText className="text-white text-base font-semibold">📸 Updates</ThemedText>
             </Pressable>
-            <Pressable 
-              className="py-4 px-6 rounded-3xl min-w-[120px] items-center shadow-sm"
+            <Pressable
+              className="py-4 px-6 rounded-3xl min-w-32 items-center shadow-sm"
               style={{ backgroundColor: '#FF0000' }}
               onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text className="text-white text-base font-semibold">🎥 Demos</Text>
+              <ThemedText className="text-white text-base font-semibold">🎥 Demos</ThemedText>
             </Pressable>
           </View>
-          <Pressable 
-            className="bg-green-600 py-6 px-8 rounded-lg items-center shadow-lg mt-3"
+
+          <Pressable
+            className="bg-success py-5 px-6 rounded-xl items-center shadow-lg"
             onPress={() => handleLinkPress('https://example.com')}
           >
-            <Text className="text-white text-lg font-bold mb-1">🌐 Visit Our Site</Text>
-            <Text className="text-purple-300 text-sm font-medium">www.example.com</Text>
+            <ThemedText className="text-white text-lg font-bold mb-1">🌐 Visit Our Site</ThemedText>
+            <ThemedText className="text-white text-sm font-medium">www.example.com</ThemedText>
           </Pressable>
-          <View className="flex-row justify-between gap-4 mt-3">
-            <Pressable 
-              className="flex-1 bg-purple-300 py-4 px-6 rounded-md items-center shadow-sm"
+
+          <View className="flex-row justify-between gap-4">
+            <Pressable
+              className="flex-1 bg-accent py-4 px-6 rounded-md items-center shadow-sm"
               onPress={() => openAgreement('termsOfService')}
             >
-              <Text className="text-white text-sm font-semibold text-center">📄 Terms of Service</Text>
+              <ThemedText className="text-white text-sm font-semibold text-center">
+                📄 Terms of Service
+              </ThemedText>
             </Pressable>
-            <Pressable 
-              className="flex-1 bg-purple-300 py-4 px-6 rounded-md items-center shadow-sm"
+            <Pressable
+              className="flex-1 bg-accent py-4 px-6 rounded-md items-center shadow-sm"
               onPress={() => openAgreement('privacyPolicy')}
             >
-              <Text className="text-white text-sm font-semibold text-center">🔒 Privacy Policy</Text>
+              <ThemedText className="text-white text-sm font-semibold text-center">
+                🔒 Privacy Policy
+              </ThemedText>
             </Pressable>
           </View>
-          {/* Development Helper */}
+
           {__DEV__ && (
-            <View>
+            <View className="gap-3">
               <Pressable
-                className="bg-red-500 py-3 px-6 rounded items-center mt-4"
+                className="bg-error py-3 px-6 rounded items-center"
                 onPress={resetOnboarding}
               >
-                <Text className="text-white text-sm font-semibold">🔄 Reset Onboarding (Dev)</Text>
+                <ThemedText className="text-white text-sm font-semibold">🔄 Reset Onboarding (Dev)</ThemedText>
               </Pressable>
               <Link href="/sign-in" asChild push>
-                <Pressable
-                  className="bg-red-500 py-3 px-6 rounded items-center mt-4"
-                >
-                  <Text className="text-white text-sm font-semibold">🔄 Create Account or Sign up(Dev-supabase)</Text>
+                <Pressable className="bg-error py-3 px-6 rounded items-center">
+                  <ThemedText className="text-white text-sm font-semibold">
+                    🔄 Create Account or Sign up (Dev-supabase)
+                  </ThemedText>
                 </Pressable>
               </Link>
-              <Pressable
-                onPress={logIn}
-                // style={styles.devButton}
-              >
-                <Text 
-                // style={styles.devButtonText}
-                >🔄 Log In (Dev)</Text>
+              <Pressable onPress={logIn} className="bg-error py-3 px-6 rounded items-center">
+                <ThemedText className="text-white text-sm font-semibold">🔄 Log In (Dev)</ThemedText>
               </Pressable>
-              <Pressable
-                onPress={logOut}
-                className="bg-red-500 py-3 px-6 rounded items-center mt-4"
-              >
-                <Text className="text-white text-sm font-semibold">🔄 Log Out (Dev)</Text>
+              <Pressable onPress={logOut} className="bg-error py-3 px-6 rounded items-center">
+                <ThemedText className="text-white text-sm font-semibold">🔄 Log Out (Dev)</ThemedText>
               </Pressable>
             </View>
           )}
         </View>
+
         <ShowAgreement
           visible={showAgreementModal}
           onClose={closeAgreement}
           agreementType={agreementType}
         />
-      </ScreenContent>
+      </PageShell>
       <StatusBar style={Platform.OS === 'ios' ? 'light' : 'auto'} />
     </>
   );

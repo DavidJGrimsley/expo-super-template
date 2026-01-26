@@ -1,98 +1,94 @@
-import { Stack, Link } from 'expo-router';
-import { useMemo } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { Stack } from 'expo-router';
+import { View } from 'react-native';
 
-import { Container } from '@/src/components/ui/Container';
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 import { NewestFeature } from '@/src/components/meta/NewestFeature';
-import { eventConfig } from '@/src/constants/eventConfig';
-
-const getEventStatus = (startDate: string, endDate: string): 'active' | 'upcoming' | 'ended' => {
-  const now = new Date();
-  const start = new Date(startDate);
-  const end = new Date(endDate);
-  
-  if (now < start) return 'upcoming';
-  if (now > end) return 'ended';
-  return 'active';
-};
-
-const formatEventDate = (dateString: string, userLocale: string = 'en-US'): string => {
-  const date = new Date(dateString);
-  return date.toLocaleDateString(userLocale, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZoneName: 'short'
-  });
-};
 
 export default function Home() {
   return (
     <>
       <Stack.Screen options={{ title: 'TemplateApp' }} />
-      <Container>
-        <ScrollView className="flex-grow p-0">
-          <View className="p-6 bg-white">
-            <Text className="text-xl font-medium text-black mb-4">🎉 Latest Features</Text>
-            
-            {/* Featured newest feature */}
+      <PageShell
+        title="TemplateApp"
+        subtitle="A UniWind-ready starter scaffold with reusable primitives."
+      >
+        <View className="gap-6">
+          <View className="bg-white rounded-2xl p-6 border border-accent">
+            <ThemedText type="subtitle" className="text-themed mb-4">
+              🎉 Latest Features
+            </ThemedText>
+
             <NewestFeature
               title="Sample Feature"
               description="This is a sample feature description. You can customize this for your app."
               path="/(drawer)/resources/sample"
             />
 
-            <Text className="text-xl font-medium text-black mb-4">🎉 Latest Events</Text>
-            
-            <Text className="text-xl font-medium text-black mb-4">🎉 Latest News</Text>
-          
-            <View className="bg-purple-100 p-4 rounded-lg mb-4 border-l-4 border-red-500">
-              <Text className="text-lg font-medium text-black mb-3">Sample Event Series</Text>
-              <Text className="text-base text-amber-700 mb-3">
-                Multiple sample events and challenges! 
-                Each event runs with different themes and special rewards.
-              </Text>
-              <Text className="text-xs text-red-500 font-medium">Ongoing Series</Text>
+            <ThemedText type="subtitle" className="text-themed mt-6 mb-2">
+              🎉 Latest Events
+            </ThemedText>
+            <ThemedText type="subtitle" className="text-themed mb-4">
+              🎉 Latest News
+            </ThemedText>
+
+            <View className="bg-background p-4 rounded-xl border-l-4 border-error">
+              <ThemedText type="subtitle" className="text-themed mb-2">
+                Sample Event Series
+              </ThemedText>
+              <ThemedText className="text-secondary mb-2">
+                Multiple sample events and challenges! Each event runs with different themes and
+                special rewards.
+              </ThemedText>
+              <ThemedText className="text-error text-xs font-semibold">Ongoing Series</ThemedText>
             </View>
           </View>
 
-          <View className="p-6 bg-purple-100">
-            <Text className="text-xl font-medium text-black mb-4">🌟 Features</Text>
-            
+          <View className="bg-background rounded-2xl p-6 border border-accent">
+            <ThemedText type="subtitle" className="text-themed mb-4">
+              🌟 Features
+            </ThemedText>
+
             <View className="flex-row flex-wrap justify-between">
-              <View className="bg-white p-4 rounded-lg w-5/12 mb-4 shadow-sm">
-                <Text className="text-lg font-medium text-black mb-3">Global Counters</Text>
-                <Text className="text-xs text-amber-700">
+              <View className="bg-white p-4 rounded-xl w-[48%] mb-4 shadow-sm">
+                <ThemedText type="subtitle" className="text-themed mb-2">
+                  Global Counters
+                </ThemedText>
+                <ThemedText className="text-secondary">
                   Track community progress on challenges with real-time counters
-                </Text>
+                </ThemedText>
               </View>
-              
-              <View className="bg-white p-4 rounded-lg w-5/12 mb-4 shadow-sm">
-                <Text className="text-lg font-medium text-black mb-3">Event Updates</Text>
-                <Text className="text-xs text-amber-700">
+
+              <View className="bg-white p-4 rounded-xl w-[48%] mb-4 shadow-sm">
+                <ThemedText type="subtitle" className="text-themed mb-2">
+                  Event Updates
+                </ThemedText>
+                <ThemedText className="text-secondary">
                   Stay informed about the latest events and news
-                </Text>
+                </ThemedText>
               </View>
-              
-              <View className="bg-white p-4 rounded-lg w-5/12 mb-4 shadow-sm">
-                <Text className="text-lg font-medium text-black mb-3">Resources</Text>
-                <Text className="text-xs text-amber-700">
+
+              <View className="bg-white p-4 rounded-xl w-[48%] mb-4 shadow-sm">
+                <ThemedText type="subtitle" className="text-themed mb-2">
+                  Resources
+                </ThemedText>
+                <ThemedText className="text-secondary">
                   Get tips and resources for various activities
-                </Text>
+                </ThemedText>
               </View>
-              
-              <View className="bg-white p-4 rounded-lg w-5/12 mb-4 shadow-sm">
-                <Text className="text-lg font-medium text-black mb-3">Community Driven</Text>
-                <Text className="text-xs text-amber-700">
+
+              <View className="bg-white p-4 rounded-xl w-[48%] mb-4 shadow-sm">
+                <ThemedText type="subtitle" className="text-themed mb-2">
+                  Community Driven
+                </ThemedText>
+                <ThemedText className="text-secondary">
                   Join thousands of users working together towards common goals
-                </Text>
+                </ThemedText>
               </View>
             </View>
           </View>
-        </ScrollView>
-      </Container>
+        </View>
+      </PageShell>
     </>
   );
 }

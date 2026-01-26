@@ -1,14 +1,14 @@
 import { Stack, router } from 'expo-router';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import Theme, { typography, shadows, lineHeights } from '~/constants/style/theme';
+import { View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useRef, useCallback } from 'react';
 
 import { Button } from '~/components/Button';
 import { useOnboardingStore } from '~/store/onboardingStore';
 import { useAuthStore } from '~/store/authStore';
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
-const { colors, fontSizes, spacing } = Theme;
 export default function OnboardingFinalScreen() {
   const { completeOnboarding } = useOnboardingStore();
   const { isLoggedIn } = useAuthStore();
@@ -36,165 +36,29 @@ export default function OnboardingFinalScreen() {
 
 
   return (
-    <View style={styles.container}>
+    <PageShell title="You&apos;re All Set!" subtitle="Welcome to the Template App community!">
       <Stack.Screen options={{ title: '' }} />
       <StatusBar style="auto" />
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* <Image 
-          source={require('@/assets/icon.png')} 
-          style={styles.logo}
-          resizeMode="contain"
-        /> */}
-        {/* <PrettyText text="Template App" /> */}
-        <Text style={styles.title}>You&apos;re All Set!</Text>
-        <Text style={styles.subtitle}>
-          Welcome to the Template App community!
-        </Text>
-        {/* <View style={styles.featuresContainer}>
-          <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>🎯</Text>
-            <Text style={styles.featureText}>
-              <Text style={styles.featureTitle}>Guided Setup</Text>
-              {'\n'}Access starter tips for new workflows
-            </Text>
-          </View>
-          
-          <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>📊</Text>
-            <Text style={styles.featureText}>
-              <Text style={styles.featureTitle}>Event Counters</Text>
-              {'\n'}Track community progress on special events
-            </Text>
-          </View>
-          
-          <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>📚</Text>
-            <Text style={styles.featureText}>
-              <Text style={styles.featureTitle}>Resources</Text>
-              {'\n'}Find guides, tips, and battle strategies
-            </Text>
-          </View>
-        </View> */}
-        
-        {!isLoggedIn && (<View style={styles.authInfo}>
-          <Text style={styles.authTitle}>💡 Tip</Text>
-          <Text style={styles.authDescription}>
-            Some features like social interactions will require creating an account, 
-            but you can explore most of the app without signing up!
-          </Text>
-          
-            <Button 
-            ref={signInButtonRef}
-            title="Sign In" 
-            onPress={handleSignInCompleteOnboarding}
-            />
-        </View>)}
-      </ScrollView>
-      <View style={styles.footer}>
+
+      {!isLoggedIn && (
+        <View className="bg-accent rounded-xl p-4 mb-6">
+          <ThemedText className="text-white font-semibold mb-2">💡 Tip</ThemedText>
+          <ThemedText className="text-white mb-3">
+            Some features like social interactions will require creating an account, but you can explore most of the app without signing up!
+          </ThemedText>
+
+          <Button ref={signInButtonRef} title="Sign In" onPress={handleSignInCompleteOnboarding} />
+        </View>
+      )}
+
+      <View className="w-full">
         <Button
           ref={exploreBtnRef}
           title="Start Exploring"
           onPress={handleCompleteOnboarding}
-          style={styles.completeButton}
+          style={{ backgroundColor: '#0E668B' }}
         />
       </View>
-    </View>
+    </PageShell>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.light.background,
-    padding: spacing.lg,
-  },
-  scroll: {
-    flex: 1,
-    width: '100%',
-  },
-  content: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingVertical: spacing.xl,
-    width: '100%',
-  },
-  logo: {
-    width: 100,
-    height: 100,
-    marginBottom: spacing.lg,
-    ...shadows.large,
-  },
-  title: {
-    ...typography.header,
-    color: colors.light.text,
-    textAlign: 'center',
-    marginBottom: spacing.sm,
-  },
-  subtitle: {
-    ...typography.subheader,
-    color: colors.light.secondary,
-    textAlign: 'center',
-    marginBottom: spacing.xl,
-    lineHeight: lineHeights.subheader,
-  },
-  featuresContainer: {
-    width: '100%',
-    marginBottom: spacing.xl,
-  },
-  featureItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: spacing.md,
-    paddingHorizontal: spacing.lg,
-  },
-  featureEmoji: {
-    fontSize: fontSizes.header,
-    marginRight: spacing.md,
-    width: 32,
-    textAlign: 'center',
-    marginTop: 2,
-  },
-  featureText: {
-    flex: 1,
-    ...typography.copy,
-    color: colors.light.primary,
-    lineHeight: lineHeights.copy,
-  },
-  featureTitle: {
-    ...typography.copyBold,
-    color: colors.light.text,
-  },
-  authInfo: {
-    backgroundColor: colors.light.accent,
-    borderRadius: 12,
-    padding: spacing.md,
-    width: '100%',
-    marginBottom: spacing.md,
-  },
-  authTitle: {
-    ...typography.copyBold,
-    color: colors.light.primary,
-    marginBottom: spacing.sm,
-  },
-  authDescription: {
-    ...typography.copy,
-    color: colors.light.primary,
-    lineHeight: lineHeights.copy,
-  },
-  footer: {
-    width: '100%',
-    alignItems: 'center',
-    paddingVertical: spacing.lg,
-  },
-  completeButton: {
-    backgroundColor: colors.light.primary,
-    width: '100%',
-    borderRadius: 12,
-    marginTop: spacing.md,
-  },
-});

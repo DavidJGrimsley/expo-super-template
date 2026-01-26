@@ -1,16 +1,14 @@
 import React from 'react';
 import { 
   View, 
-  Text, 
   ScrollView, 
   Modal, 
   Pressable, 
-  StyleSheet, 
   SafeAreaView 
 } from 'react-native';
 
 import documentsData from '@/src/constants/documents.json';
-import { theme } from '../../constants/style/theme';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 type AgreementType = 'termsOfService' | 'privacyPolicy';
 
@@ -43,112 +41,42 @@ export const ShowAgreement: React.FC<ShowAgreementProps> = ({
       presentationStyle="pageSheet"
       // onRequestClose={onClose}
     >
-      <SafeAreaView style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>{getTitle()}</Text>
-          <Text style={styles.lastUpdated}>
+      <SafeAreaView className="flex-1 bg-background">
+        <View className="bg-background border-b border-secondary p-6">
+          <ThemedText headingLevel={2} visualHeadingLevel={2} className="text-themed text-center mb-1">
+            {getTitle()}
+          </ThemedText>
+          <ThemedText className="text-secondary text-center mb-2">
             Last Updated: {agreement.lastUpdated}
-          </Text>
-          <Pressable style={styles.closeButton} onPress={onClose}>
-            <Text style={styles.closeButtonText}>✕</Text>
+          </ThemedText>
+          <Pressable className="absolute right-6 top-6 h-8 w-8 items-center justify-center rounded-md bg-secondary" onPress={onClose}>
+            <ThemedText type="subtitle" className="text-secondary">
+              ✕
+            </ThemedText>
           </Pressable>
         </View>
         
-        <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={true}>
-          <View style={styles.content}>
+        <ScrollView className="flex-1" showsVerticalScrollIndicator={true}>
+          <View className="p-6">
             {agreement.sections.map((section, index) => (
-              <View key={index} style={styles.section}>
-                <Text style={styles.sectionTitle}>{section.title}</Text>
-                <Text style={styles.sectionContent}>{section.content}</Text>
+              <View key={index} className="mb-6">
+                <ThemedText type="subtitle" className="text-themed mb-3 border-b border-secondary pb-2">
+                  {section.title}
+                </ThemedText>
+                <ThemedText className="text-secondary">
+                  {section.content}
+                </ThemedText>
               </View>
             ))}
           </View>
         </ScrollView>
         
-        <View style={styles.footer}>
-          <Pressable style={styles.doneButton} onPress={onClose}>
-            <Text style={styles.doneButtonText}>Done</Text>
+        <View className="border-t border-secondary bg-background p-6">
+          <Pressable className="items-center rounded-md bg-primary px-4 py-3" onPress={onClose}>
+            <ThemedText className="text-white-or-black font-semibold">Done</ThemedText>
           </Pressable>
         </View>
       </SafeAreaView>
     </Modal>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.light.white,
-  },
-  header: {
-    padding: theme.spacing.lg,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.light.secondary,
-    backgroundColor: theme.colors.light.background,
-  },
-  headerTitle: {
-    ...theme.typography.header,
-    color: theme.colors.light.text,
-    textAlign: 'center',
-    marginBottom: theme.spacing.xs,
-  },
-  lastUpdated: {
-    ...theme.typography.copy,
-    color: theme.colors.light.brown,
-    textAlign: 'center',
-    marginBottom: theme.spacing.sm,
-  },
-  closeButton: {
-    position: 'absolute',
-    top: theme.spacing.lg,
-    right: theme.spacing.lg,
-    width: 32,
-    height: 32,
-    borderRadius: theme.borderRadius.md,
-    backgroundColor: theme.colors.light.secondary,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  closeButtonText: {
-    ...theme.typography.subheader,
-    color: theme.colors.light.brown,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  content: {
-    padding: theme.spacing.lg,
-  },
-  section: {
-    marginBottom: theme.spacing.lg,
-  },
-  sectionTitle: {
-    ...theme.typography.subheader,
-    color: theme.colors.light.text,
-    marginBottom: theme.spacing.md,
-    paddingBottom: theme.spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.light.secondary,
-  },
-  sectionContent: {
-    ...theme.typography.copy,
-    color: theme.colors.light.brown,
-  },
-  footer: {
-    padding: theme.spacing.lg,
-    borderTopWidth: 1,
-    borderTopColor: theme.colors.light.secondary,
-    backgroundColor: theme.colors.light.background,
-  },
-  doneButton: {
-    backgroundColor: theme.colors.light.primary,
-    paddingVertical: theme.spacing.md,
-    paddingHorizontal: theme.spacing.lg,
-    borderRadius: theme.borderRadius.md,
-    alignItems: 'center',
-  },
-  doneButtonText: {
-    color: theme.colors.light.white,
-    ...theme.typography.copyBold,
-  },
-});

@@ -1,14 +1,13 @@
 import { Stack, Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, Text, View, Pressable, Linking, StyleSheet } from 'react-native';
+import { Platform, View, Pressable, Linking } from 'react-native';
 import { useState } from 'react';
 
-import { ScreenContent } from '@/src/components/ui/ScreenContent';
 import { ShowAgreement } from '@/src/components/dox/ShowAgreement';
 import { useAuthStore } from '~/store/authStore';
-import { Button } from '~/components/Button';
-import { Container } from '@/src/components/ui/Container';
 import { useOnboardingStore } from '~/store/onboardingStore';
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 export default function AppInfo() {
   const [showAgreementModal, setShowAgreementModal] = useState(false);
@@ -38,224 +37,101 @@ export default function AppInfo() {
   return (
     <>
       <Stack.Screen options={{ title: '' }} />
+      <PageShell title="Resources" subtitle="Useful links and starter references.">
+        <View className="gap-6">
+          <ThemedText className="text-secondary text-center">
+            Thanks for checking out the Template App! This is a generic starter experience designed to
+            help you build your own product. Customize the content, branding, and links to match your community.
+          </ThemedText>
 
-      <ScreenContent path="app/modal.tsx" title="Thank you">
-        <View style={styles.container}>
-          <Text style={styles.mainText}>
-            Thanks for checking out the Template App! This is a generic starter experience designed to help you build your own product. Customize the content, branding, and links to match your community.
-          </Text>
-          
-          <Text style={styles.followText}>Follow us on:</Text>
-          
-          <View style={styles.buttonContainer}>
-            <Pressable 
-              style={[styles.socialButton, styles.twitterButton]}
+          <ThemedText type="subtitle" className="text-themed text-center">
+            Follow us on:
+          </ThemedText>
+
+          <View className="flex-row flex-wrap justify-center gap-4">
+            <Pressable
+              className="py-4 px-6 rounded-3xl min-w-32 items-center shadow-sm"
+              style={{ backgroundColor: '#1DA1F2' }}
               onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text style={styles.buttonText}>🐦 Community</Text>
+              <ThemedText className="text-white text-base font-semibold">🐦 Community</ThemedText>
             </Pressable>
-            
-            <Pressable 
-              style={[styles.socialButton, styles.instagramButton]}
+
+            <Pressable
+              className="py-4 px-6 rounded-3xl min-w-32 items-center shadow-sm"
+              style={{ backgroundColor: '#E4405F' }}
               onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text style={styles.buttonText}>📸 Updates</Text>
+              <ThemedText className="text-white text-base font-semibold">📸 Updates</ThemedText>
             </Pressable>
-            
-            <Pressable 
-              style={[styles.socialButton, styles.youtubeButton]}
+
+            <Pressable
+              className="py-4 px-6 rounded-3xl min-w-32 items-center shadow-sm"
+              style={{ backgroundColor: '#FF0000' }}
               onPress={() => handleLinkPress('https://example.com')}
             >
-              <Text style={styles.buttonText}>🎥 Demos</Text>
+              <ThemedText className="text-white text-base font-semibold">🎥 Demos</ThemedText>
             </Pressable>
           </View>
-          
-          <Pressable 
-            style={styles.portfolioButton}
+
+          <Pressable
+            className="bg-success py-5 px-6 rounded-xl items-center shadow-lg"
             onPress={() => handleLinkPress('https://example.com')}
           >
-            <Text style={styles.portfolioButtonText}>🌐 Visit Our Site</Text>
-            <Text style={styles.portfolioSubtext}>www.example.com</Text>
+            <ThemedText className="text-white text-lg font-bold mb-1">🌐 Visit Our Site</ThemedText>
+            <ThemedText className="text-white text-sm font-medium">www.example.com</ThemedText>
           </Pressable>
-          
-          <View style={styles.agreementButtonContainer}>
-            <Pressable 
-              style={styles.agreementButton}
+
+          <View className="flex-row justify-between gap-4">
+            <Pressable
+              className="flex-1 bg-accent py-4 px-6 rounded-md items-center shadow-sm"
               onPress={() => openAgreement('termsOfService')}
             >
-              <Text style={styles.agreementButtonText}>📄 Terms of Service</Text>
+              <ThemedText className="text-white text-sm font-semibold text-center">
+                📄 Terms of Service
+              </ThemedText>
             </Pressable>
-            
-            <Pressable 
-              style={styles.agreementButton}
+
+            <Pressable
+              className="flex-1 bg-accent py-4 px-6 rounded-md items-center shadow-sm"
               onPress={() => openAgreement('privacyPolicy')}
             >
-              <Text style={styles.agreementButtonText}>🔒 Privacy Policy</Text>
+              <ThemedText className="text-white text-sm font-semibold text-center">
+                🔒 Privacy Policy
+              </ThemedText>
             </Pressable>
           </View>
-          
-          {/* Development Helper */}
-          <Pressable 
-            style={styles.devButton}
-            onPress={resetOnboarding}
-          >
-            <Text style={styles.devButtonText}>🔄 Reset Onboarding (Dev)</Text>
-          </Pressable>
 
-          <Link href="/sign-in" asChild push>
-            <Pressable
-              style={styles.devButton}
-            >
-              <Text style={styles.devButtonText}>🔄 Create Account or Sign up(Dev-supabase)</Text>
+          <View className="gap-3">
+            <Pressable className="bg-error py-3 px-6 rounded items-center" onPress={resetOnboarding}>
+              <ThemedText className="text-white text-sm font-semibold">🔄 Reset Onboarding (Dev)</ThemedText>
             </Pressable>
-          </Link>
 
-          <Pressable 
-            onPress={logIn}
-            style={styles.devButton}
-          >
-            <Text style={styles.devButtonText}>🔄 Log In (Dev)</Text>
-          </Pressable>
-        
-          <Pressable 
-            onPress={logOut}
-            style={styles.devButton}
-          >
-            <Text style={styles.devButtonText}>🔄 Log Out (Dev)</Text>
-          </Pressable>
-          
+            <Link href="/sign-in" asChild push>
+              <Pressable className="bg-error py-3 px-6 rounded items-center">
+                <ThemedText className="text-white text-sm font-semibold">
+                  🔄 Create Account or Sign up (Dev-supabase)
+                </ThemedText>
+              </Pressable>
+            </Link>
+
+            <Pressable onPress={logIn} className="bg-error py-3 px-6 rounded items-center">
+              <ThemedText className="text-white text-sm font-semibold">🔄 Log In (Dev)</ThemedText>
+            </Pressable>
+
+            <Pressable onPress={logOut} className="bg-error py-3 px-6 rounded items-center">
+              <ThemedText className="text-white text-sm font-semibold">🔄 Log Out (Dev)</ThemedText>
+            </Pressable>
+          </View>
         </View>
-        
+
         <ShowAgreement
           visible={showAgreementModal}
           onClose={closeAgreement}
           agreementType={agreementType}
         />
-      </ScreenContent>
+      </PageShell>
       <StatusBar style={Platform.OS === 'ios' ? 'light' : 'auto'} />
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    padding: 20,
-    gap: 24,
-  },
-  mainText: {
-    fontSize: 16,
-    color: '#333',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  followText: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 12,
-  },
-  socialButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 25,
-    minWidth: 120,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
-  },
-  twitterButton: {
-    backgroundColor: '#1DA1F2',
-  },
-  instagramButton: {
-    backgroundColor: '#E4405F',
-  },
-  youtubeButton: {
-    backgroundColor: '#FF0000',
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  portfolioButton: {
-    backgroundColor: '#6366F1',
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 4.65,
-    elevation: 8,
-    marginTop: 8,
-  },
-  portfolioButtonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 4,
-  },
-  portfolioSubtext: {
-    color: '#E0E7FF',
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  agreementButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 12,
-    marginTop: 8,
-  },
-  agreementButton: {
-    flex: 1,
-    backgroundColor: '#64748B',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
-  },
-  agreementButtonText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  devButton: {
-    backgroundColor: '#FF6B6B',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 6,
-    alignItems: 'center',
-    marginTop: 12,
-  },
-  devButtonText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '500',
-  },
-});

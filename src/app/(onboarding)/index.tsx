@@ -1,129 +1,50 @@
 import React from 'react';
 import { Stack, useRouter } from 'expo-router';
-import { View, Text, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Button } from "~/components/Button";
 import { PrettyText } from '@/src/components/TextTheme/PrettyText';
-import Theme, { typography, shadows, lineHeights } from '@/src/constants/style/theme';
-const { colors, fontSizes, spacing } = Theme;
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 export default function OnboardingWelcomeScreen() {
   const router = useRouter();
   
   return (
-  <View style={styles.container}>
+    <PageShell scroll={false} title="Welcome to" subtitle="A flexible starter experience for your product.">
       <Stack.Screen options={{ title: '' }} />
       <StatusBar style="auto" />
-      
-      <View style={styles.content}>
-        {/* <Image 
-          source={require('@/assets/icon.png')} 
-          style={styles.logo}
-          resizeMode="contain"
-        
-        /> */}
-        <Text style={styles.title}>Welcome to</Text>
+
+      <View className="items-center gap-6">
         <PrettyText text="Template App" />
-        <Text style={styles.subtitle}>
-          A flexible starter experience for your product
-        </Text>
-        
-        <View style={styles.featuresContainer}>
-          <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>🧭</Text>
-            <Text style={styles.featureText}>Guided Navigation</Text>
+
+        <View className="w-full gap-4">
+          <View className="flex-row items-center gap-3">
+            <ThemedText className="text-2xl">🧭</ThemedText>
+            <ThemedText className="text-themed font-semibold">Guided Navigation</ThemedText>
           </View>
-          <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>📊</Text>
-            <Text style={styles.featureText}>Community Event Counters</Text>
+          <View className="flex-row items-center gap-3">
+            <ThemedText className="text-2xl">📊</ThemedText>
+            <ThemedText className="text-themed font-semibold">Community Event Counters</ThemedText>
           </View>
-          <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>📚</Text>
-            <Text style={styles.featureText}>Resource Guides</Text>
+          <View className="flex-row items-center gap-3">
+            <ThemedText className="text-2xl">📚</ThemedText>
+            <ThemedText className="text-themed font-semibold">Resource Guides</ThemedText>
           </View>
-          <View style={styles.featureItem}>
-            <Text style={styles.featureEmoji}>👥</Text>
-            <Text style={styles.featureText}>Connect with Communities</Text>
+          <View className="flex-row items-center gap-3">
+            <ThemedText className="text-2xl">👥</ThemedText>
+            <ThemedText className="text-themed font-semibold">Connect with Communities</ThemedText>
           </View>
         </View>
-        
-        <Text style={styles.description}>
+
+        <ThemedText className="text-secondary text-center">
           Bring your own brand, copy, and data. Use this template to launch a polished experience for any community.
-        </Text>
+        </ThemedText>
+
+        <View className="w-full">
+          <Button title="Get Started" onPress={() => router.push('/agreements')} />
+        </View>
       </View>
-      
-      <View style={styles.footer}>
-        <Button 
-          title="Get Started" 
-          onPress={() => {
-            router.push('/agreements');
-          }}
-        />
-      </View>
-    </View>
+    </PageShell>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.light.background,
-    padding: spacing.lg,
-  },
-  content: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: spacing.xl,
-  },
-  logo: {
-    width: 120,
-    height: 120,
-    marginBottom: spacing.lg,
-    ...shadows.large,
-  },
-  title: {
-    ...typography.header,
-    color: colors.light.text,
-    textAlign: 'center',
-    marginBottom: spacing.sm,
-  },
-  subtitle: {
-    ...typography.subheader,
-    color: colors.light.secondary,
-    textAlign: 'center',
-    marginBottom: spacing.xl,
-    lineHeight: lineHeights.subheader,
-  },
-  featuresContainer: {
-    width: '100%',
-    marginBottom: spacing.xl,
-  },
-  featureItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: spacing.md,
-    paddingHorizontal: spacing.lg,
-  },
-  featureEmoji: {
-    fontSize: fontSizes.header,
-    marginRight: spacing.md,
-    width: 32,
-    textAlign: 'center',
-  },
-  featureText: {
-    ...typography.copyBold,
-    color: colors.light.primary,
-    flex: 1,
-  },
-  description: {
-    ...typography.copy,
-    color: colors.light.text,
-    textAlign: 'center',
-    lineHeight: lineHeights.copy,
-    paddingHorizontal: spacing.lg,
-  },
-  footer: {
-    paddingVertical: spacing.lg,
-  },
-});

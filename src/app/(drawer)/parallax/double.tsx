@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Image } from 'expo-image';
-import { Platform, View, Text } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { HelloWave } from '@/src/components/animation/HelloWave';
 import MultiLayerParallaxScrollView from '@/src/components/parallax/MultiLayerParallaxScrollView';
@@ -195,7 +195,7 @@ export default function HomeScreen() {
         )}
       </ThemedView>
       {/* Contained Parallax Box */}
-      <ThemedView className="mx-4 my-6 h-[48rem] rounded-2xl overflow-hidden border border-gray-300 shadow-lg">
+      <ThemedView className="mx-4 my-6 h-192 rounded-2xl overflow-hidden border border-gray-300 shadow-lg">
         <ParallaxScrollView 
           className="flex-1"
           headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -205,10 +205,10 @@ export default function HomeScreen() {
         >
           <View className="p-6 bg-white">
             <View className="mb-6">
-              <Text className="text-2xl font-bold text-gray-800 mb-4">Parallax Demo Content</Text>
-              <Text className="text-base text-gray-600 mb-4">
+              <ThemedText className="text-2xl font-bold text-themed mb-4">Parallax Demo Content</ThemedText>
+              <ThemedText className="text-base text-secondary mb-4">
                 This is a contained parallax scroll view. Scroll within this box to see the parallax effect with the grid background header.
-              </Text>
+              </ThemedText>
             </View>
             
             <View className="rounded-2xl overflow-hidden shadow-lg bg-gray-100 p-4 mb-6">
@@ -216,34 +216,34 @@ export default function HomeScreen() {
                 source={require('@/assets/images/HUD_GridBackground.png')}
                 className="h-48 w-full rounded-xl mb-4"
               />
-              <Text className="text-lg font-semibold text-gray-800 mb-2">Grid Background Demo</Text>
-              <Text className="text-gray-600">
+              <ThemedText className="text-lg font-semibold text-themed mb-2">Grid Background Demo</ThemedText>
+              <ThemedText className="text-secondary">
                 This demonstrates the HUD Grid Background image within the parallax container.
-              </Text>
+              </ThemedText>
             </View>
 
             <View className="rounded-2xl overflow-hidden shadow-lg bg-blue-50 p-4 mb-6">
-              <Text className="text-lg font-semibold text-blue-800 mb-2">Scrollable Content</Text>
-              <Text className="text-blue-600 mb-3">
+              <ThemedText className="text-lg font-semibold text-themed mb-2">Scrollable Content</ThemedText>
+              <ThemedText className="text-secondary mb-3">
                 Keep scrolling to see more content and observe how the header parallax effect works.
-              </Text>
-              <Text className="text-sm text-blue-500">
+              </ThemedText>
+              <ThemedText className="text-sm text-secondary">
                 The header image will move at a different speed than this content, creating the parallax effect.
-              </Text>
+              </ThemedText>
             </View>
 
             <View className="rounded-2xl overflow-hidden shadow-lg bg-green-50 p-4 mb-6">
-              <Text className="text-lg font-semibold text-green-800 mb-2">More Content</Text>
-              <Text className="text-green-600">
+              <ThemedText className="text-lg font-semibold text-themed mb-2">More Content</ThemedText>
+              <ThemedText className="text-secondary">
                 This container has enough content to make scrolling meaningful. The parallax effect is most noticeable when you have substantial content to scroll through.
-              </Text>
+              </ThemedText>
             </View>
 
             <View className="rounded-2xl overflow-hidden shadow-lg bg-purple-50 p-4">
-              <Text className="text-lg font-semibold text-purple-800 mb-2">End of Demo</Text>
-              <Text className="text-purple-600">
+              <ThemedText className="text-lg font-semibold text-themed mb-2">End of Demo</ThemedText>
+              <ThemedText className="text-secondary">
                 This is the bottom of the parallax demo content. You can now scroll back up to see the reverse parallax effect.
-              </Text>
+              </ThemedText>
             </View>
           </View>
         </ParallaxScrollView>

@@ -1,10 +1,13 @@
 import React from 'react';
-import { theme } from '@/src/constants/style/theme';
-import { Text } from 'react-native';
 
+import { ThemedText } from './ThemedText';
 
 export function PrettyText({ text }: { text: string }) {
-  return <Text style={theme.typography.display}>{text}</Text>;
+  return (
+    <ThemedText className="typo-display" headingLevel={1} visualHeadingLevel={1}>
+      {text}
+    </ThemedText>
+  );
 }
 
 

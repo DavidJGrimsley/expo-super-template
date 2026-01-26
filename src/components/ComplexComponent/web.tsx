@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { Dimensions, View, StyleSheet } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 // Mock ConfettiMethods interface to match the native implementation
 export interface ConfettiMethods {
@@ -23,6 +23,7 @@ const WebConfetti: React.FC<ConfettiProps> = ({
   ref,
   containerStyle,
 }) => {
+  const { width, height } = useWindowDimensions();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const methodsRef = useRef<ConfettiMethods>({
     restart: (config?: any) => {
@@ -55,26 +56,15 @@ const WebConfetti: React.FC<ConfettiProps> = ({
   }, [autoplay]);
 
   return (
-    <View style={[styles.container, containerStyle]} pointerEvents="none">
+    <View
+      className="absolute inset-0 z-50"
+      style={[{ width, height }, containerStyle]}
+      pointerEvents="none"
+    >
       {/* For now, we're just creating an empty placeholder */}
-      <canvas ref={canvasRef} style={styles.canvas} />
+      <canvas ref={canvasRef} className="w-full h-full" />
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    width: Dimensions.get('window').width,
-    height: Dimensions.get('window').height,
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    zIndex: 999,
-  },
-  canvas: {
-    width: '100%',
-    height: '100%',
-  },
-});
 
 export default WebConfetti;

@@ -2,15 +2,18 @@ import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { Drawer } from 'expo-router/drawer';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
-import { Pressable, Text, Platform, View } from 'react-native';
+import { Pressable, Text, Platform, View, useWindowDimensions } from 'react-native';
 import { HeaderButton, HeaderTitle, styles } from '../../components/ui/HeaderComponents';
 import { useUserAge } from '@/src/hooks/useUserAge';
+import { VerticalDrawerBar } from '@/src/components/Navigation/VerticalDrawerBar';
 
 const isMobile = Platform.OS === 'ios' || Platform.OS === 'android';
 const iconSize = isMobile ? 24 : 32;
 
 const DrawerLayout = () => {
   const { shouldShowSocialTab, isLoggedIn } = useUserAge();
+  const { width } = useWindowDimensions();
+  const isDesktopWeb = Platform.OS === 'web' && width >= 1024;
 
   // Custom component for social drawer label
   const SocialDrawerLabel = (props: { color: string }) => {
@@ -47,7 +50,7 @@ const DrawerLayout = () => {
       </Pressable>
     );
   };
-  return (
+  const drawerContent = (
     <Drawer
       screenOptions={{
         drawerActiveTintColor: '#8d6346ff', // Active item color (brown)
@@ -69,6 +72,12 @@ const DrawerLayout = () => {
           paddingVertical: 12, // Add padding within each item
           borderRadius: 8, // Round the active background
         },
+        ...(isDesktopWeb && {
+          headerShown: false,
+          drawerStyle: { width: 0 },
+          overlayColor: 'transparent',
+          sceneContainerStyle: { backgroundColor: 'transparent' },
+        }),
       }}
     >
       <Drawer.Screen
@@ -151,6 +160,17 @@ const DrawerLayout = () => {
       />
     </Drawer>
   );
+
+  if (isDesktopWeb) {
+    return (
+      <View className="flex-1 flex-row bg-themed">
+        <View className="flex-1">{drawerContent}</View>
+        <VerticalDrawerBar />
+      </View>
+    );
+  }
+
+  return drawerContent;
 };
 
 export default DrawerLayout;

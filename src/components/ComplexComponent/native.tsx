@@ -1,6 +1,6 @@
 import React from 'react';
 import { Confetti as FastConfetti, ConfettiMethods } from 'react-native-fast-confetti';
-import { Dimensions, StyleSheet } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 
 // Types
 export interface ConfettiProps {
@@ -19,6 +19,7 @@ const NativeConfetti: React.FC<ConfettiProps> = ({
   fallDuration = 4000,
   containerStyle,
 }) => {
+  const { width, height } = useWindowDimensions();
   return (
     <FastConfetti
       autoplay={autoplay}
@@ -26,22 +27,12 @@ const NativeConfetti: React.FC<ConfettiProps> = ({
       blastDuration={blastDuration}
       fallDuration={fallDuration}
       containerStyle={[
-        styles.container,
+        { width, height, position: 'absolute', top: 0, left: 0 },
         containerStyle
       ]}
     />
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    width: Dimensions.get('window').width,
-    height: Dimensions.get('window').height,
-    position: 'absolute',
-    top: 0,
-    left: 0,
-  },
-});
 
 export { ConfettiMethods };
 export default NativeConfetti;

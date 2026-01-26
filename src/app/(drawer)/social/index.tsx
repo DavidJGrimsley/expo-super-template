@@ -1,25 +1,26 @@
 import { Link, Stack } from 'expo-router';
-import { Text } from 'react-native';
+import { View } from 'react-native';
 
-import { Container } from '@/src/components/ui/Container';
-import { ScreenContent } from '@/src/components/ui/ScreenContent';
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 import { Button } from '~/components/Button';
 
 export default function CheckSignin() {
   return (
     <>
       <Stack.Screen options={{ title: 'Tab One' }} />
-      <Container>
-        <ScreenContent path="app/(drawer)/(tabs)/index.tsx" title="Tab One">
-          <Text>In order to use the social features, you need to be signed in. Click the button below to sign in or create an account or hit he PP in the upper left hand corner to get to the rest of the app. The app is better if you sign in though!</Text>
+      <PageShell title="Community" subtitle="Sign in to unlock social features.">
+        <View className="gap-4">
+          <ThemedText className="text-secondary">
+            In order to use the social features, you need to be signed in. Click the
+            button below to sign in or create an account. You can still explore the
+            rest of the app from the navigation menu, but signing in unlocks more.
+          </ThemedText>
           <Link href="/sign-in" asChild push>
-            <Button title="Sign In/Create Account" />
+            <Button title="Sign In / Create Account" />
           </Link>
-          {/* <Link href="/createAccount" asChild push>
-            <Button title="Create Account" />
-          </Link> */}
-        </ScreenContent>
-      </Container>
+        </View>
+      </PageShell>
     </>
   );
 }

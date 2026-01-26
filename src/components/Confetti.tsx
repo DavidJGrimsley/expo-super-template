@@ -1,6 +1,6 @@
 // In React Native, we can't use dynamic imports with ESM
 // We need to handle web vs native differently
-import { Platform, Dimensions, View, StyleSheet } from 'react-native';
+import { Platform, useWindowDimensions, View } from 'react-native';
 import React, { useRef, useEffect } from 'react';
 
 // Define the ConfettiMethods interface (used by both implementations)
@@ -32,6 +32,8 @@ const Confetti = React.forwardRef<ConfettiMethods, ConfettiProps>((props, ref) =
     containerStyle,
     onAnimationEnd,
   } = props;
+
+  const { width, height } = useWindowDimensions();
 
   // For web canvas placeholder and a native component ref
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -93,8 +95,12 @@ const Confetti = React.forwardRef<ConfettiMethods, ConfettiProps>((props, ref) =
   // Render different components based on platform
   if (Platform.OS === 'web') {
     return (
-      <View style={[styles.container, containerStyle]} pointerEvents="none">
-        <canvas ref={canvasRef} style={styles.canvas} />
+      <View
+        className="absolute inset-0 z-50"
+        style={[{ width, height }, containerStyle]}
+        pointerEvents="none"
+      >
+        <canvas ref={canvasRef} className="w-full h-full" />
       </View>
     );
   } else if (NativeConfetti) {
@@ -104,31 +110,22 @@ const Confetti = React.forwardRef<ConfettiMethods, ConfettiProps>((props, ref) =
         ref={nativeRef}
         blastDuration={blastDuration}
         fallDuration={fallDuration}
-        containerStyle={[styles.container, containerStyle]}
+        containerStyle={[
+          { width, height, position: 'absolute', top: 0, left: 0, zIndex: 999 },
+          containerStyle,
+        ]}
         onAnimationEnd={onAnimationEnd}
       />
     );
   } else {
     // Fallback in case the library failed to load
     return (
-      <View style={[styles.container, containerStyle]} />
+      <View
+        className="absolute inset-0 z-50"
+        style={[{ width, height }, containerStyle]}
+      />
     );
   }
-});
-
-const styles = StyleSheet.create({
-  container: {
-    width: Dimensions.get('window').width,
-    height: Dimensions.get('window').height,
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    zIndex: 999,
-  },
-  canvas: {
-    width: '100%',
-    height: '100%',
-  },
 });
 
 // Set display name for debugging

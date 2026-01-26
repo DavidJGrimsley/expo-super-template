@@ -1,9 +1,9 @@
 // Manual API test utility for Supabase 406 troubleshooting
 import React, { useState } from 'react';
-import { View, Text, Pressable, StyleSheet, ScrollView, TextInput } from 'react-native';
+import { View, Pressable, ScrollView, TextInput } from 'react-native';
 import { supabase } from '../../utils/supabaseClient';
-import { theme } from '../../constants/style/theme';
 import ErrorMessage from './Error';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 export const SupabaseAPITester: React.FC = () => {
   const [results, setResults] = useState<string>('');
@@ -77,10 +77,12 @@ export const SupabaseAPITester: React.FC = () => {
   };
 
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>Supabase API Diagnostics</Text>
+    <ScrollView className="flex-1 bg-background p-4">
+      <ThemedText headingLevel={2} visualHeadingLevel={2} className="text-themed text-center mb-6">
+        Supabase API Diagnostics
+      </ThemedText>
       {errorMessage && (
-        <View style={{ marginVertical: theme.spacing.lg }}>
+        <View className="my-6">
           <ErrorMessage
             title="API Test Error"
             description="An error occurred during one of the Supabase API tests."
@@ -89,118 +91,49 @@ export const SupabaseAPITester: React.FC = () => {
         </View>
       )}
       
-      <View style={styles.inputContainer}>
-        <Text style={styles.label}>Event ID (UUID):</Text>
+      <View className="mb-4">
+        <ThemedText className="text-themed font-semibold mb-1">Event ID (UUID):</ThemedText>
         <TextInput
-          style={styles.input}
+          className="border border-secondary rounded-md p-3 bg-white"
           value={eventId}
           onChangeText={setEventId}
           placeholder="Enter event ID for testing"
         />
       </View>
       
-      <View style={styles.inputContainer}>
-        <Text style={styles.label}>User ID (UUID):</Text>
+      <View className="mb-4">
+        <ThemedText className="text-themed font-semibold mb-1">User ID (UUID):</ThemedText>
         <TextInput
-          style={styles.input}
+          className="border border-secondary rounded-md p-3 bg-white"
           value={userId}
           onChangeText={setUserId}
           placeholder="Enter user ID for testing"
         />
       </View>
       
-      <View style={styles.buttonContainer}>
+      <View className="flex-row gap-4 mb-6">
         <Pressable
-          style={[styles.button, loading && styles.buttonDisabled]}
+          className={`flex-1 items-center rounded-md px-4 py-3 ${loading ? 'bg-secondary/60' : 'bg-accent'}`}
           onPress={runManualAPITest}
           disabled={loading}
         >
-          <Text style={styles.buttonText}>
+          <ThemedText className="text-white-or-black font-semibold">
             {loading ? 'Running Tests...' : 'Run API Tests'}
-          </Text>
+          </ThemedText>
         </Pressable>
         
         <Pressable
-          style={[styles.button, styles.clearButton]}
+          className="flex-1 items-center rounded-md bg-error px-4 py-3"
           onPress={clearResults}
         >
-          <Text style={styles.buttonText}>Clear Results</Text>
+          <ThemedText className="text-white-or-black font-semibold">Clear Results</ThemedText>
         </Pressable>
       </View>
       
-      <View style={styles.resultsContainer}>
-        <Text style={styles.resultsTitle}>Test Results:</Text>
-        <Text style={styles.results}>{results}</Text>
+      <View className="rounded-md border border-secondary bg-white p-4">
+        <ThemedText type="subtitle" className="text-themed mb-4">Test Results:</ThemedText>
+        <ThemedText className="text-themed font-mono">{results}</ThemedText>
       </View>
     </ScrollView>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: theme.spacing.md,
-    backgroundColor: theme.colors.light.background,
-  },
-  title: {
-    ...theme.typography.header,
-    marginBottom: theme.spacing.lg,
-    textAlign: 'center',
-    color: theme.colors.light.text,
-  },
-  inputContainer: {
-    marginBottom: theme.spacing.md,
-  },
-  label: {
-    ...theme.typography.copyBold,
-    marginBottom: theme.spacing.xs,
-    color: theme.colors.light.text,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: theme.colors.light.secondary,
-    borderRadius: theme.borderRadius.md,
-    padding: theme.spacing.md,
-    ...theme.typography.copy,
-    backgroundColor: theme.colors.light.white,
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    gap: theme.spacing.md,
-    marginBottom: theme.spacing.lg,
-  },
-  button: {
-    flex: 1,
-    backgroundColor: theme.colors.light.accent,
-    padding: theme.spacing.md,
-    borderRadius: theme.borderRadius.md,
-    alignItems: 'center',
-  },
-  clearButton: {
-    backgroundColor: theme.colors.light.red,
-  },
-  buttonDisabled: {
-    backgroundColor: theme.colors.light.brown,
-    opacity: 0.6,
-  },
-  buttonText: {
-    color: theme.colors.light.white,
-    ...theme.typography.copyBold,
-  },
-  resultsContainer: {
-    backgroundColor: theme.colors.light.white,
-    borderRadius: theme.borderRadius.md,
-    padding: theme.spacing.md,
-    borderWidth: 1,
-    borderColor: theme.colors.light.secondary,
-  },
-  resultsTitle: {
-    ...theme.typography.subheader,
-    marginBottom: theme.spacing.md,
-    color: theme.colors.light.text,
-  },
-  results: {
-    ...theme.typography.mono,
-    color: theme.colors.light.text,
-  },
-});

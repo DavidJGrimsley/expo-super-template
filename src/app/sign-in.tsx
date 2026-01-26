@@ -1,11 +1,11 @@
-import { ScreenContent } from '@/src/components/ui/ScreenContent';
 import Auth from '@/src/components/Auth/SignIn';
+import { PageShell } from '@/src/components/PageShell';
 
 
 export default function SignInScreen() {
   return (
-    <ScreenContent path="app/sign-in.tsx" title="Welcome to TemplateApp">
+    <PageShell title="Welcome to TemplateApp" subtitle="Sign in to continue.">
       <Auth />
-    </ScreenContent>
+    </PageShell>
   );
 }

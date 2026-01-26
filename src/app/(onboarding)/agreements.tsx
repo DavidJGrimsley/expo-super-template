@@ -1,14 +1,14 @@
 import { Stack, useRouter } from 'expo-router';
-import { View, Text, StyleSheet, Image } from 'react-native';
+import { View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import Theme, { typography, shadows, lineHeights } from '~/constants/style/theme';
-const { colors, fontSizes, spacing } = Theme;
 
 import { Button } from "~/components/Button";
 import { PrettyText } from '@/src/components/TextTheme/PrettyText';
 import { ShowAgreement } from '@/src/components/dox/ShowAgreement';
 import { useOnboardingStore } from "~/store/onboardingStore";
+import { PageShell } from '@/src/components/PageShell';
+import { ThemedText } from '@/src/components/TextTheme/ThemedText';
 
 export default function OnboardingWelcomeScreen() {
   const router = useRouter();
@@ -36,171 +36,62 @@ export default function OnboardingWelcomeScreen() {
 
 
   return (
-    <View style={styles.container}>
+    <PageShell title="Legal Agreements" subtitle="Before we begin, please review and accept our terms.">
       <Stack.Screen options={{ title: '' }} />
       <StatusBar style="auto" />
-      
-      <View style={styles.content}>
-        {/* <Image 
-          source={require('@/assets/favicon.png')} 
-          style={styles.logo}
-          resizeMode="contain"
-        /> */}
-        {/* <PrettyText text="Template App" /> */}
-        
-        <Text style={styles.title}>Legal Agreements</Text>
-        
-        <Text style={styles.subtitle}>
-          Before we begin, please review and accept our terms
-        </Text>
-        
-        <View style={styles.agreementContainer}>
-          <View style={styles.agreementItem}>
-            <Text style={styles.agreementText}>Terms of Service</Text>
+
+      <View className="items-center gap-6">
+        <PrettyText text="Template App" />
+
+        <View className="w-full gap-4">
+          <View className="flex-row items-center justify-between bg-white rounded-xl p-4 border border-accent">
+            <ThemedText className="text-themed font-semibold">Terms of Service</ThemedText>
             <Button
               title={hasAcceptedTerms ? "Accepted" : "Review & Accept"}
               onPress={() => setShowTermsModal(true)}
-              style={
-                hasAcceptedTerms
-                  ? [styles.agreementButton, styles.acceptedButton]
-                  : [styles.agreementButton]
-              }
+              style={{ backgroundColor: hasAcceptedTerms ? '#38a169' : '#723B80' }}
             />
           </View>
 
-          <View style={styles.agreementItem}>
-            <Text style={styles.agreementText}>Privacy Policy</Text>
+          <View className="flex-row items-center justify-between bg-white rounded-xl p-4 border border-accent">
+            <ThemedText className="text-themed font-semibold">Privacy Policy</ThemedText>
             <Button
               title={hasAcceptedPrivacy ? "Accepted" : "Review & Accept"}
               onPress={() => setShowPrivacyModal(true)}
-              style={
-                hasAcceptedPrivacy
-                  ? [styles.agreementButton, styles.acceptedButton]
-                  : [styles.agreementButton]
-              }
+              style={{ backgroundColor: hasAcceptedPrivacy ? '#38a169' : '#723B80' }}
             />
           </View>
         </View>
 
         {canContinue && (
-          <View style={styles.successContainer}>
-            <Text style={styles.successText}>
+          <View className="bg-success rounded-xl p-4 w-full items-center">
+            <ThemedText className="text-white font-semibold">
               🎉 Great! You&apos;re all set to continue
-            </Text>
+            </ThemedText>
           </View>
         )}
-      </View>
-      
-      <View style={styles.footer}>
-        <Button 
-          title="Continue"
-          disabled={!canContinue}
-          onPress={() => {
-            router.push('/finalWithCannon');
-          }}
-          style={ 
-            !canContinue
-              ? [styles.continueButton, styles.disabledButton]
-              : [styles.continueButton]
-          }
-        />
+
+        <View className="w-full">
+          <Button
+            title="Continue"
+            disabled={!canContinue}
+            onPress={() => router.push('/finalWithCannon')}
+            style={{ backgroundColor: canContinue ? '#0E668B' : '#687076' }}
+          />
+        </View>
       </View>
 
-      {/* Terms Modal */}
-            <ShowAgreement
-              visible={showTermsModal}
-              onClose={hasAcceptedTerms ? () => setShowTermsModal(false) : handleAcceptTerms}
-              agreementType="termsOfService"
-            />
-            
-            {/* Privacy Modal */}
-            <ShowAgreement
-              visible={showPrivacyModal}
-              onClose={hasAcceptedPrivacy ? () => setShowPrivacyModal(false) : handleAcceptPrivacy}
-              agreementType="privacyPolicy"
-            />
-    </View>
+      <ShowAgreement
+        visible={showTermsModal}
+        onClose={hasAcceptedTerms ? () => setShowTermsModal(false) : handleAcceptTerms}
+        agreementType="termsOfService"
+      />
+
+      <ShowAgreement
+        visible={showPrivacyModal}
+        onClose={hasAcceptedPrivacy ? () => setShowPrivacyModal(false) : handleAcceptPrivacy}
+        agreementType="privacyPolicy"
+      />
+    </PageShell>
   );
 }
-
-
-
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.light.background,
-    padding: spacing.lg,
-  },
-  content: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: spacing.xl,
-  },
-  logo: {
-    width: '40%',
-    height: '40%',
-    marginBottom: spacing.lg,
-    ...shadows.large,
-  },
-  title: {
-    ...typography.header,
-    color: colors.light.text,
-    marginBottom: spacing.md,
-    textAlign: 'center',
-  },
-  subtitle: {
-    ...typography.subheader,
-    color: colors.light.secondary,
-    marginBottom: spacing.md,
-    textAlign: 'center',
-    lineHeight: lineHeights.subheader,
-  },
-  agreementContainer: {
-    width: '100%',
-    marginBottom: spacing.xl,
-  },
-  agreementItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: spacing.md,
-    paddingHorizontal: spacing.lg,
-  },
-  agreementText: {
-    ...typography.copyBold,
-    color: colors.light.primary,
-    flex: 1,
-  },
-  agreementButton: {
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    borderRadius: 8,
-    backgroundColor: colors.light.flag,
-    color: colors.light.white,
-  },
-  acceptedButton: {
-    backgroundColor: colors.light.accent,
-  },
-  successContainer: {
-    backgroundColor: colors.light.accent,
-    borderRadius: 8,
-    padding: spacing.md,
-    alignItems: 'center',
-    marginTop: spacing.sm,
-  },
-  successText: {
-    ...typography.copyBold,
-    color: colors.light.text,
-    textAlign: 'center',
-  },
-  footer: {
-    paddingVertical: spacing.lg,
-  },
-  continueButton: {
-    backgroundColor: colors.light.primary,
-  },
-  disabledButton: {
-    backgroundColor: colors.light.red || '#ccc',
-  },
-});
