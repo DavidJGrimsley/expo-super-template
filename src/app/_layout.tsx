@@ -1,8 +1,8 @@
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Stack, SplashScreen } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, View,  } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import "@/global.css"
@@ -61,14 +61,14 @@ import {
 import { useAuthStore } from '~/store/authStore';
 import { useOnboardingStore } from '~/store/onboardingStore';
 import { HeaderTitle, styles } from '@/src/components/ui/HeaderComponents';
-import { theme } from '~/constants/style/theme';
-import LottieView  from 'lottie-react-native';
 import Loading from '../components/animation/LoadingAnim';
 
 const isWeb = Platform.OS === 'web';
 
 if (!isWeb) {
-  SplashScreen.preventAutoHideAsync();
+  SplashScreen.preventAutoHideAsync().catch(() => {
+    // no-op
+  });
 }
 
 export const unstable_settings = {
@@ -76,7 +76,101 @@ export const unstable_settings = {
   initialRouteName: '(drawer)',
 };
 
-export default function RootLayout() {
+function LoadingOverlay() {
+  const [showAnimation, setShowAnimation] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowAnimation(true), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!showAnimation) return null;
+
+  return (
+    <View
+      style={{ position: 'fixed', top: 0, right: 0, bottom: 0, left: 0, zIndex: 9999 }}
+    >
+      <Loading />
+    </View>
+  );
+}
+
+function AppStack() {
+  const {
+    isLoggedIn,
+  } = useAuthStore();
+
+  const { hasCompletedOnboarding } = useOnboardingStore();
+
+  // Skip onboarding on web platform
+  const shouldShowOnboarding = (Platform.OS !== 'web' && !hasCompletedOnboarding) || (isLoggedIn && !hasCompletedOnboarding);
+
+  return (
+    <Stack>
+      <Stack.Protected guard={shouldShowOnboarding}>
+        <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!shouldShowOnboarding}>
+        <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="eventDisclaimer"
+          options={{
+            headerTitle: () => <HeaderTitle title="Event Disclaimer" />,
+            presentation: 'modal',
+            headerStyle: styles.headerStyle,
+          }}
+        />
+        <Stack.Screen
+          name="appInfo"
+          options={{
+            headerTitle: () => <HeaderTitle title="App Information" />,
+            presentation: 'modal',
+            headerStyle: styles.headerStyle,
+          }}
+        />
+        <Stack.Screen
+          name="resourcesInfo"
+          options={{
+            headerTitle: () => <HeaderTitle title="Resources Info" />,
+            presentation: 'modal',
+            headerStyle: styles.headerStyle,
+          }}
+        />
+        <Stack.Protected guard={!isLoggedIn}>
+          <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+          <Stack.Screen name="sign-up" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={isLoggedIn}>
+          <Stack.Screen
+            name="editProfile"
+            options={{
+              headerTitle: () => <HeaderTitle title="Edit Profile" />,
+              presentation: 'modal',
+              headerStyle: styles.headerStyle,
+            }}
+          />
+        </Stack.Protected>
+      </Stack.Protected>
+    </Stack>
+  );
+}
+
+function RootLayoutWebSSR() {
+  return (
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <View className="flex-1">
+          <View className="flex-1" style={{ opacity: 0 }}>
+            <AppStack />
+          </View>
+          <LoadingOverlay />
+        </View>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
+  );
+}
+
+function RootLayoutClient() {
   // Load Google Fonts
   const [fontsLoaded] = useFonts({
   'Molle': Molle_400Regular_Italic,
@@ -108,108 +202,74 @@ export default function RootLayout() {
   });
 
   const {
-    isLoggedIn,
-    shouldCreateAccount,
     _hasHydrated,
   } = useAuthStore();
 
-  const { hasCompletedOnboarding, _hasHydratedOnboarding } = useOnboardingStore();
+  const { _hasHydratedOnboarding } = useOnboardingStore();
 
-  // https://zustand.docs.pmnd.rs/integrations/persisting-store-data#how-can-i-check-if-my-store-has-been-hydrated
-  // Hide the splash screen after both stores have been hydrated AND fonts are loaded
+  const [appIsReady, setAppIsReady] = useState(false);
+
   useEffect(() => {
-    if (_hasHydrated && _hasHydratedOnboarding && fontsLoaded) {
-      SplashScreen.hideAsync();
+    if (!_hasHydrated || !_hasHydratedOnboarding || !fontsLoaded) return;
+
+    if (Platform.OS === 'web') {
+      const timeout = window.setTimeout(() => setAppIsReady(true), 2500);
+      (document as any).fonts
+        ?.ready
+        .then(() => {
+          window.clearTimeout(timeout);
+          setAppIsReady(true);
+        })
+        .catch(() => {
+          window.clearTimeout(timeout);
+          setAppIsReady(true);
+        });
+
+      return () => {
+        window.clearTimeout(timeout);
+      };
     }
+
+    setAppIsReady(true);
   }, [_hasHydrated, _hasHydratedOnboarding, fontsLoaded]);
 
-  // You'll need to update your root layout to handle hydration properly
-  // Add this to prevent infinite re-renders:
-  const [isHydrated, setIsHydrated] = useState(false);
+  const onLayoutRootView = useCallback(() => {
+    if (!appIsReady) return;
+    if (Platform.OS === 'web') return;
+    SplashScreen.hideAsync().catch(() => {
+      // no-op
+    });
+  }, [appIsReady]);
 
-  useEffect(() => {
-    // Set a timeout to ensure hydration completes
-    const timer = setTimeout(() => {
-      setIsHydrated(true);
-    }, 1000);
-    
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (!isHydrated) {
+  if (Platform.OS === 'web') {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.light.background }}>
-        {/* <LottieView
-          autoPlay={true}
-          loop={true}
-          style={{ width: 200, height: 200 }}
-          source={require('@/assets/lottie/stars.json')}
-        /> */}
-        <Loading />
-      </View>
+      <SafeAreaProvider>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <StatusBar style="auto" />
+          <View className="flex-1">
+            <View className="flex-1" style={{ opacity: appIsReady ? 1 : 0 }}>
+              <AppStack />
+            </View>
+            {!appIsReady ? <LoadingOverlay /> : null}
+          </View>
+        </GestureHandlerRootView>
+      </SafeAreaProvider>
     );
   }
 
-  if ((!_hasHydrated || !_hasHydratedOnboarding || !fontsLoaded) && !isWeb) {
-    return null;
-  }
+  if (!appIsReady) return null;
 
-  // Skip onboarding on web platform
-  const shouldShowOnboarding = (Platform.OS !== 'web' && !hasCompletedOnboarding) || (isLoggedIn && !hasCompletedOnboarding);
-  
-
-  
   return (
     <SafeAreaProvider>
-      <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={{ flex: 1 }} onLayout={onLayoutRootView}>
         <StatusBar style="auto" />
-        <Stack>
-          <Stack.Protected guard={shouldShowOnboarding}>
-            <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
-          </Stack.Protected>
-          <Stack.Protected guard={!shouldShowOnboarding}>
-            <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-            <Stack.Screen 
-              name="eventDisclaimer" 
-              options={{ 
-                headerTitle: () => <HeaderTitle title="Event Disclaimer" />,
-                presentation: 'modal',
-                headerStyle: styles.headerStyle,
-              }} 
-            />
-            <Stack.Screen 
-              name="appInfo" 
-              options={{ 
-                headerTitle: () => <HeaderTitle title="App Information" />,
-                presentation: 'modal',
-                headerStyle: styles.headerStyle,
-              }} 
-            />
-            <Stack.Screen 
-              name="resourcesInfo" 
-              options={{ 
-                headerTitle: () => <HeaderTitle title="Resources Info" />,
-                presentation: 'modal',
-                headerStyle: styles.headerStyle,
-              }} 
-            />
-            <Stack.Protected guard={!isLoggedIn}>
-              <Stack.Screen name="sign-in" options={{ headerShown: false }} />
-              <Stack.Screen name="sign-up" options={{ headerShown: false }} />
-            </Stack.Protected>
-            <Stack.Protected guard={isLoggedIn}>
-              <Stack.Screen 
-                name="editProfile" 
-                options={{ 
-                  headerTitle: () => <HeaderTitle title="Edit Profile" />,
-                  presentation: 'modal',
-                  headerStyle: styles.headerStyle,
-                }} 
-              />
-            </Stack.Protected>
-          </Stack.Protected>
-        </Stack>
+        <AppStack />
       </GestureHandlerRootView>
     </SafeAreaProvider>
   );
+}
+
+export default function RootLayout() {
+  if (Platform.OS === 'web' && typeof window === 'undefined') return <RootLayoutWebSSR />;
+  return <RootLayoutClient />;
 }

@@ -55,6 +55,10 @@ api-server.env
 *.temp
 /temp
 
+# Runtime counter data
+/data/*_counter.json
+/data/*.json
+
 app-example
 copilotInstructions/
 server/
